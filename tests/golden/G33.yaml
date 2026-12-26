@@ -1,0 +1,12 @@
+version: "0.0.1"
+segment:
+  name: レンタル時点の価格の合計が3000円以上の会員（メトリック式が到達列を参照）
+  population: dim_members
+  set_expression:
+    kind: aggregate_subsegment
+    dataset: fact_rental_lines
+    having:
+      kind: metric
+      name: rental_line_price_total
+      op: gte
+      value: 3000

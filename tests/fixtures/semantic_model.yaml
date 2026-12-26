@@ -1,0 +1,256 @@
+version: "0.0.1"
+
+semantic_model:
+  - name: rental_video
+
+    datasets:
+      - id: dim_members
+        name: dim_members
+        source: warehouse.dim_members
+        population_key: MEMBER_ID
+        fields:
+          - name: MEMBER_ID
+            expression: MEMBER_ID
+            datatype: String
+          - name: AGE_GROUP
+            expression: AGE_GROUP
+            datatype: String
+          - name: MEMBERSHIP_TIER
+            expression: MEMBERSHIP_TIER
+            datatype: String
+          - name: LAST_LOGIN_AT
+            expression: LAST_LOGIN_AT
+            datatype: DateTime
+          - name: ACCOUNT_CREATED_AT
+            expression: ACCOUNT_CREATED_AT
+            datatype: DateTimeTz
+          - name: PREFECTURE_ID
+            expression: PREFECTURE_ID
+            datatype: String
+
+      - id: dim_prefecture
+        name: dim_prefecture
+        source: warehouse.dim_prefecture
+        fields:
+          - name: PREFECTURE_ID
+            expression: PREFECTURE_ID
+            datatype: String
+          - name: PREFECTURE_NAME
+            expression: PREFECTURE_NAME
+            datatype: String
+          - name: REGION
+            expression: REGION
+            datatype: String
+
+      - id: fact_rental_progress
+        name: fact_rental_progress
+        source: warehouse.fact_rental_progress
+        fields:
+          - name: MEMBER_ID
+            expression: MEMBER_ID
+            datatype: String
+          - name: RENTAL_ID
+            expression: RENTAL_ID
+            datatype: String
+          - name: RENTAL_DATE
+            expression: RENTAL_DATE
+            datatype: Date
+          - name: RETURN_DATE
+            expression: RETURN_DATE
+            datatype: Date
+          - name: DUE_DATE
+            expression: DUE_DATE
+            datatype: Date
+          - name: TITLE
+            expression: TITLE
+            datatype: String
+          - name: DVD_BLURAY_ITEMS
+            expression: DVD_BLURAY_ITEMS
+            datatype: Integer
+
+      - id: fact_rental_lines
+        name: fact_rental_lines
+        source: warehouse.fact_rental_lines
+        fields:
+          - name: LINE_ID
+            expression: LINE_ID
+            datatype: String
+          - name: RENTAL_ID
+            expression: RENTAL_ID
+            datatype: String
+          - name: TITLE_ID
+            expression: TITLE_ID
+            datatype: String
+          - name: RENTAL_DATE
+            expression: RENTAL_DATE
+            datatype: Date
+
+      - id: dim_titles
+        name: dim_titles
+        source: warehouse.dim_titles
+        fields:
+          - name: TITLE_ID
+            expression: TITLE_ID
+            datatype: String
+          - name: NAME
+            expression: NAME
+            datatype: String
+          - name: CATEGORY
+            expression: CATEGORY
+            datatype: String
+
+      - id: dim_titles_history
+        name: dim_titles_history
+        source: warehouse.dim_titles_history
+        fields:
+          - name: TITLE_ID
+            expression: TITLE_ID
+            datatype: String
+          - name: RENTAL_PRICE
+            expression: RENTAL_PRICE
+            datatype: Integer
+          - name: VALID_FROM
+            expression: VALID_FROM
+            datatype: Date
+          - name: VALID_TO
+            expression: VALID_TO
+            datatype: Date
+
+      - id: fact_rental_line_events
+        name: fact_rental_line_events
+        source: warehouse.fact_rental_line_events
+        fields:
+          - name: EVENT_ID
+            expression: EVENT_ID
+            datatype: String
+          - name: LINE_ID
+            expression: LINE_ID
+            datatype: String
+          - name: EVENT_TYPE
+            expression: EVENT_TYPE
+            datatype: String
+          - name: EVENT_AT
+            expression: EVENT_AT
+            datatype: DateTime
+
+      - id: fact_rental_shipments
+        name: fact_rental_shipments
+        source: warehouse.fact_rental_shipments
+        fields:
+          - name: SHIPMENT_ID
+            expression: SHIPMENT_ID
+            datatype: String
+          - name: RENTAL_ID
+            expression: RENTAL_ID
+            datatype: String
+          - name: STATUS
+            expression: STATUS
+            datatype: String
+          - name: SHIPPED_AT
+            expression: SHIPPED_AT
+            datatype: DateTime
+
+      - id: fact_payments
+        name: 決済
+        source: warehouse.fact_payments
+        fields:
+          - name: PAYMENT_ID
+            expression: PAYMENT_ID
+            datatype: String
+          - name: MEMBER_ID
+            expression: MEMBER_ID
+            datatype: String
+          - name: PAYMENT_DATE
+            expression: PAYMENT_DATE
+            datatype: Date
+          - name: AMOUNT
+            expression: AMOUNT
+            datatype: Integer
+
+    relationships:
+      - name: rental_to_member
+        from: fact_rental_progress
+        to: dim_members
+        cardinality: many_to_one
+        on: [{from: MEMBER_ID, op: eq, to: MEMBER_ID}]
+
+      - name: members_to_prefecture
+        from: dim_members
+        to: dim_prefecture
+        cardinality: many_to_one
+        on: [{from: PREFECTURE_ID, op: eq, to: PREFECTURE_ID}]
+
+      - name: lines_to_progress
+        from: fact_rental_lines
+        to: fact_rental_progress
+        cardinality: many_to_one
+        on: [{from: RENTAL_ID, op: eq, to: RENTAL_ID}]
+
+      - name: lines_to_title
+        from: fact_rental_lines
+        to: dim_titles
+        cardinality: many_to_one
+        on: [{from: TITLE_ID, op: eq, to: TITLE_ID}]
+
+      - name: lines_to_title_history
+        from: fact_rental_lines
+        to: dim_titles_history
+        cardinality: many_to_one
+        on:
+          - {from: TITLE_ID, op: eq, to: TITLE_ID}
+          - {from: RENTAL_DATE, op: gte, to: VALID_FROM}
+          - {from: RENTAL_DATE, op: lt, to: VALID_TO}
+
+      - name: events_to_line
+        from: fact_rental_line_events
+        to: fact_rental_lines
+        cardinality: many_to_one
+        on: [{from: LINE_ID, op: eq, to: LINE_ID}]
+
+      - name: shipments_to_progress
+        from: fact_rental_shipments
+        to: fact_rental_progress
+        cardinality: many_to_one
+        on: [{from: RENTAL_ID, op: eq, to: RENTAL_ID}]
+
+      - name: payments_to_member
+        from: fact_payments
+        to: dim_members
+        cardinality: many_to_one
+        on: [{from: MEMBER_ID, op: eq, to: MEMBER_ID}]
+
+    metrics:
+      - name: rental_count
+        dataset: fact_rental_progress
+        datatype: Integer
+        default_value: 0
+        expression: COUNT(fact_rental_progress.RENTAL_ID)
+
+      - name: dvd_bluray_items
+        dataset: fact_rental_progress
+        datatype: Integer
+        default_value: 0
+        expression: SUM(fact_rental_progress.DVD_BLURAY_ITEMS)
+
+      - name: last_rental_date
+        dataset: fact_rental_progress
+        datatype: Date
+        expression: MAX(fact_rental_progress.RENTAL_DATE)
+
+      - name: rental_line_count
+        dataset: fact_rental_lines
+        datatype: Integer
+        default_value: 0
+        expression: COUNT(fact_rental_lines.LINE_ID)
+
+      - name: rental_line_price_total
+        dataset: fact_rental_lines
+        datatype: Integer
+        default_value: 0
+        expression: SUM(dim_titles_history.RENTAL_PRICE)
+
+      - name: payment_count
+        dataset: fact_payments
+        datatype: Integer
+        default_value: 0
+        expression: COUNT(fact_payments.PAYMENT_ID)

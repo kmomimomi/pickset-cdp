@@ -1,0 +1,20 @@
+version: "0.0.1"
+segment:
+  name: 本日以降にレンタル（境界確認・offset 0）
+  population: dim_members
+  set_expression:
+    kind: aggregate_subsegment
+    dataset: fact_rental_progress
+    having:
+      kind: metric
+      name: rental_count
+      op: gte
+      value: 1
+    where:
+      kind: predicate
+      field: RENTAL_DATE
+      op: gt
+      value:
+        kind: relative_date
+        offset: 0
+        unit: day

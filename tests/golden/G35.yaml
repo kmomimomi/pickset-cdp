@@ -1,0 +1,17 @@
+version: "0.0.1"
+segment:
+  name: '明細にDVDカテゴリの作品を含むレンタルを3件以上した会員（経路の形パターン2: 多側へ辿ってから一側へ辿る）'
+  population: dim_members
+  set_expression:
+    kind: aggregate_subsegment
+    dataset: fact_rental_progress
+    having:
+      kind: metric
+      name: rental_count
+      op: gte
+      value: 3
+    where:
+      kind: predicate
+      field: dim_titles.CATEGORY
+      op: eq
+      value: DVD

@@ -1,0 +1,10 @@
+version: "0.0.1"
+segment:
+  name: 未ログインの会員
+  population: dim_members
+  set_expression:
+    kind: attribute_subsegment
+    where:
+      kind: predicate
+      field: LAST_LOGIN_AT
+      op: is_null

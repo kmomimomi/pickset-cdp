@@ -1,0 +1,20 @@
+version: "0.0.1"
+segment:
+  name: 過去90日でDVD/Blurayを10点以上レンタル
+  population: dim_members
+  set_expression:
+    kind: aggregate_subsegment
+    dataset: fact_rental_progress
+    having:
+      kind: metric
+      name: dvd_bluray_items
+      op: gte
+      value: 10
+    where:
+      kind: predicate
+      field: RENTAL_DATE
+      op: gt
+      value:
+        kind: relative_date
+        offset: -90
+        unit: day

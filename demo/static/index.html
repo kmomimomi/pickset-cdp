@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>pickset デモ</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">セグメントビルダー デモ</div>
+    <nav class="tabs">
+      <button data-tab="builder" class="active">ビルダー</button>
+      <button data-tab="chat">チャットで作る</button>
+      <button data-tab="run">結果を確認</button>
+    </nav>
+    <div class="model-name" id="model-name"></div>
+  </header>
+
+  <main>
+    <!-- ビルダー -->
+    <section id="tab-builder" class="tab active">
+      <div class="builder-layout">
+        <div class="pane editor-pane">
+          <div class="segment-header">
+            <label>セグメント名
+              <input id="segment-name" type="text" placeholder="例: 40代のGOLD会員">
+            </label>
+            <label>対象
+              <select id="segment-population"></select>
+            </label>
+          </div>
+          <div id="tree"></div>
+          <div class="toolbar">
+            <button id="builder-new" class="ghost">新規</button>
+            <select id="builder-open"><option value="">保存済みを開く…</option></select>
+            <span class="spacer"></span>
+            <input id="builder-file" type="text" placeholder="保存ファイル名">
+            <button id="builder-save">保存</button>
+            <button id="builder-run" class="primary">結果を確認 →</button>
+          </div>
+        </div>
+        <div class="pane preview-pane">
+          <div class="count-card" id="builder-count"></div>
+          <div id="builder-error"></div>
+          <div class="code-tabs">
+            <button data-code="yaml" class="active">YAML</button>
+            <button data-code="sql">SQL</button>
+          </div>
+          <pre class="code" id="builder-code"></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- チャット -->
+    <section id="tab-chat" class="tab">
+      <div class="chat-layout">
+        <div class="pane chat-pane">
+          <div id="chat-log" class="chat-log">
+            <div class="chat-empty">
+              <p>作りたいセグメントを日本語で書いてください。裏で <code>claude -p</code> が YAML を書き、pickset が検査とコンパイルをします。</p>
+              <div class="suggestions">
+                <button>関東に住む30代で、直近3か月に5回以上レンタルした人</button>
+                <button>去年はよく借りていたのに、最近1か月は借りていない会員</button>
+                <button>ホラー作品を借りたことがあり、延滞したことがないGOLD会員</button>
+                <button>直近30日に決済額が合計5000円以上の会員</button>
+              </div>
+            </div>
+          </div>
+          <form id="chat-form" class="chat-form">
+            <textarea id="chat-input" rows="2" placeholder="例: 40代のGOLD会員のうち、直近90日にアニメを借りた人"></textarea>
+            <button type="submit" class="primary">送信</button>
+          </form>
+        </div>
+        <div class="pane preview-pane">
+          <div class="count-card" id="chat-count"></div>
+          <div id="chat-error"></div>
+          <div class="code-tabs">
+            <button data-code="yaml" class="active">YAML</button>
+            <button data-code="sql">SQL</button>
+          </div>
+          <pre class="code" id="chat-code"><span class="muted">まだセグメントがありません</span></pre>
+          <div class="toolbar">
+            <button id="chat-reset" class="ghost">会話をリセット</button>
+            <span class="spacer"></span>
+            <button id="chat-to-builder">ビルダーで開く</button>
+            <input id="chat-file" type="text" placeholder="保存ファイル名">
+            <button id="chat-save">保存</button>
+            <button id="chat-run" class="primary">結果を確認 →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 結果確認 -->
+    <section id="tab-run" class="tab">
+      <div class="run-layout">
+        <aside class="pane segment-list">
+          <h3>保存済みのセグメント</h3>
+          <ul id="segment-list"></ul>
+        </aside>
+        <div class="pane run-main" id="run-main">
+          <p class="muted">左の一覧からセグメントを選んでください。</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

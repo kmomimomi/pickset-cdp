@@ -1,0 +1,11 @@
+version: "0.0.1"
+segment:
+  name: 40代のGOLD会員
+  population: dim_members
+  set_expression:
+    kind: attribute_subsegment
+    where:
+      kind: and
+      nodes:
+        - {kind: predicate, field: AGE_GROUP, op: eq, value: 40代}
+        - {kind: predicate, field: MEMBERSHIP_TIER, op: eq, value: GOLD}

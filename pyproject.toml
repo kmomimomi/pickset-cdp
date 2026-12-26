@@ -1,0 +1,163 @@
+[build-system]
+requires = ["hatchling", "hatch-vcs"]
+build-backend = "hatchling.build"
+
+[project]
+name = "pickset"
+dynamic = ["version"]
+description = "セマンティックモデルとセグメント仕様から ANSI SQL を作る"
+requires-python = ">=3.12"
+dependencies = [
+    "sqlglot==30.19.0",
+    "ruamel.yaml",
+    "click>=8.2",
+    "pydantic>=2.7",
+]
+
+[project.scripts]
+pickset = "pickset.cli:main"
+
+[dependency-groups]
+dev = ["pytest", "duckdb", "ty==0.0.90", "ruff", "import-linter"]
+
+[tool.hatch.version]
+source = "vcs"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/pickset"]
+
+[tool.pytest.ini_options]
+pythonpath = ["tests"]
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["E501", "E701", "E702"]
+
+[tool.importlinter]
+root_package = "pickset"
+include_external_packages = true
+
+[[tool.importlinter.contracts]]
+name = "cli より下の層は、cli を import しない"
+type = "forbidden"
+source_modules = [
+    "pickset.semantic_model",
+    "pickset.segment_spec",
+    "pickset.compile",
+    "pickset.datatypes",
+    "pickset.check_errors",
+    "pickset.dialect",
+    "pickset.sql_inspection",
+    "pickset.yaml_loader",
+    "pickset.tasks",
+]
+forbidden_modules = ["pickset.cli"]
+
+[[tool.importlinter.contracts]]
+name = "コアは tasks を import しない"
+type = "forbidden"
+source_modules = [
+    "pickset.semantic_model",
+    "pickset.segment_spec",
+    "pickset.compile",
+    "pickset.datatypes",
+    "pickset.check_errors",
+    "pickset.dialect",
+    "pickset.sql_inspection",
+    "pickset.yaml_loader",
+]
+forbidden_modules = ["pickset.tasks"]
+
+[[tool.importlinter.contracts]]
+name = "コアは入出力をしない"
+type = "forbidden"
+source_modules = [
+    "pickset.tasks",
+    "pickset.semantic_model",
+    "pickset.segment_spec",
+    "pickset.compile",
+    "pickset.datatypes",
+    "pickset.check_errors",
+    "pickset.dialect",
+    "pickset.sql_inspection",
+]
+forbidden_modules = ["pickset.yaml_loader", "ruamel"]
+
+[[tool.importlinter.contracts]]
+name = "CLI は tasks と yaml_loader だけを呼ぶ"
+type = "forbidden"
+source_modules = ["pickset.cli"]
+forbidden_modules = [
+    "pickset.semantic_model",
+    "pickset.segment_spec",
+    "pickset.compile",
+    "pickset.datatypes",
+    "pickset.check_errors",
+    "pickset.dialect",
+    "pickset.sql_inspection",
+]
+allow_indirect_imports = true
+
+[[tool.importlinter.contracts]]
+name = "Click を import するのは cli だけ"
+type = "forbidden"
+source_modules = [
+    "pickset.tasks",
+    "pickset.semantic_model",
+    "pickset.segment_spec",
+    "pickset.compile",
+    "pickset.datatypes",
+    "pickset.check_errors",
+    "pickset.dialect",
+    "pickset.sql_inspection",
+    "pickset.yaml_loader",
+    "pickset.errors",
+]
+forbidden_modules = ["click"]
+allow_indirect_imports = true
+
+[[tool.importlinter.contracts]]
+name = "semantic model は、セグメント仕様と compile を import しない"
+type = "forbidden"
+source_modules = ["pickset.semantic_model"]
+forbidden_modules = ["pickset.segment_spec", "pickset.compile"]
+
+[[tool.importlinter.contracts]]
+name = "セグメント仕様は、semantic model と compile を import しない"
+type = "forbidden"
+source_modules = ["pickset.segment_spec"]
+forbidden_modules = ["pickset.semantic_model", "pickset.compile"]
+
+[[tool.importlinter.contracts]]
+name = "sqlglot を import するのは sql_inspection・sql_builder・renderer だけ"
+type = "forbidden"
+source_modules = [
+    "pickset.cli",
+    "pickset.yaml_loader",
+    "pickset.errors",
+    "pickset.tasks",
+    "pickset.semantic_model",
+    "pickset.segment_spec",
+    "pickset.datatypes",
+    "pickset.check_errors",
+    "pickset.dialect",
+    "pickset.compile.references",
+    "pickset.compile.resolved",
+    "pickset.compile.resolver",
+    "pickset.compile.exists_boundaries",
+    "pickset.compile.planner",
+    "pickset.compile.identifiers",
+]
+forbidden_modules = ["sqlglot"]
+allow_indirect_imports = true
+
+[[tool.importlinter.contracts]]
+name = "論理プランまでは識別子を持たない"
+type = "forbidden"
+source_modules = ["pickset.compile.resolved", "pickset.compile.planner", "pickset.compile.exists_boundaries"]
+forbidden_modules = ["pickset.compile.identifiers"]

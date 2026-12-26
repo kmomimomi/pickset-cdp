@@ -1,0 +1,17 @@
+version: "0.0.1"
+segment:
+  name: 関東在住で、半年以内に5回以上延滞した会員
+  population: dim_members
+  set_expression:
+    kind: intersect
+    nodes:
+      - kind: attribute_subsegment
+        where: {kind: predicate, field: dim_prefecture.REGION, op: eq, value: 関東}
+      - kind: aggregate_subsegment
+        dataset: fact_rental_progress
+        where:
+          kind: and
+          nodes:
+            - {kind: predicate, field: RETURN_DATE, op: gt, value: {kind: field, name: DUE_DATE}}
+            - {kind: predicate, field: RENTAL_DATE, op: gte, value: {kind: relative_date, offset: -180, unit: day}}
+        having: {kind: metric, name: rental_count, op: gte, value: 5}

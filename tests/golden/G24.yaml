@@ -1,0 +1,14 @@
+version: "0.0.1"
+segment:
+  name: 過去90日以内に登録した会員（下限を含む）
+  population: dim_members
+  set_expression:
+    kind: attribute_subsegment
+    where:
+      kind: predicate
+      field: ACCOUNT_CREATED_AT
+      op: gte
+      value:
+        kind: relative_date
+        offset: -90
+        unit: day

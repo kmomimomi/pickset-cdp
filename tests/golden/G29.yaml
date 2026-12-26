@@ -1,0 +1,12 @@
+version: "0.0.1"
+segment:
+  name: レンタル明細を3件以上持つ会員（多段キー解決のみ）
+  population: dim_members
+  set_expression:
+    kind: aggregate_subsegment
+    dataset: fact_rental_lines
+    having:
+      kind: metric
+      name: rental_line_count
+      op: gte
+      value: 3

@@ -1,0 +1,19 @@
+version: "0.0.1"
+segment:
+  name: 価格改定期間が終わる前にレンタルした明細を持つ会員（SCD時点解決）
+  population: dim_members
+  set_expression:
+    kind: aggregate_subsegment
+    dataset: fact_rental_lines
+    having:
+      kind: metric
+      name: rental_line_count
+      op: gte
+      value: 1
+    where:
+      kind: predicate
+      field: RENTAL_DATE
+      op: lt
+      value:
+        kind: field
+        name: dim_titles_history.VALID_TO

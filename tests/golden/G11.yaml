@@ -1,0 +1,32 @@
+version: "0.0.1"
+segment:
+  name: 全会員から、(40代 ∪ タイトルにDVDを含む作品を借りた会員)を除く
+  population: dim_members
+  set_expression:
+    kind: except
+    nodes:
+    - kind: attribute_subsegment
+      where:
+        kind: predicate
+        field: MEMBER_ID
+        op: is_not_null
+    - kind: union
+      nodes:
+      - kind: attribute_subsegment
+        where:
+          kind: predicate
+          field: AGE_GROUP
+          op: eq
+          value: 40代
+      - kind: aggregate_subsegment
+        dataset: fact_rental_progress
+        having:
+          kind: metric
+          name: rental_count
+          op: gte
+          value: 1
+        where:
+          kind: predicate
+          field: TITLE
+          op: ilike
+          value: '%DVD%'

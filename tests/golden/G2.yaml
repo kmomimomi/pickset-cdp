@@ -1,0 +1,13 @@
+version: "0.0.1"
+segment:
+  name: 40代または50代の会員
+  population: dim_members
+  set_expression:
+    kind: attribute_subsegment
+    where:
+      kind: predicate
+      field: AGE_GROUP
+      op: in
+      value:
+      - 40代
+      - 50代

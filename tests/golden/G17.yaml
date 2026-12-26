@@ -1,0 +1,17 @@
+version: "0.0.1"
+segment:
+  name: 2026-08-13以降にレンタル（ISO 8601文字列）
+  population: dim_members
+  set_expression:
+    kind: aggregate_subsegment
+    dataset: fact_rental_progress
+    having:
+      kind: metric
+      name: rental_count
+      op: gte
+      value: 1
+    where:
+      kind: predicate
+      field: RENTAL_DATE
+      op: gte
+      value: '2026-08-13'

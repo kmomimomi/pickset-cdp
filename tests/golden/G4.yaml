@@ -1,0 +1,10 @@
+version: "0.0.1"
+segment:
+  name: 会員ティア未設定
+  population: dim_members
+  set_expression:
+    kind: attribute_subsegment
+    where:
+      kind: predicate
+      field: MEMBERSHIP_TIER
+      op: is_empty

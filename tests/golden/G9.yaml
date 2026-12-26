@@ -1,0 +1,20 @@
+version: "0.0.1"
+segment:
+  name: ゴールド会員 ∪ DVD大量レンタル会員（全期間）
+  population: dim_members
+  set_expression:
+    kind: union
+    nodes:
+    - kind: attribute_subsegment
+      where:
+        kind: predicate
+        field: MEMBERSHIP_TIER
+        op: eq
+        value: GOLD
+    - kind: aggregate_subsegment
+      dataset: fact_rental_progress
+      having:
+        kind: metric
+        name: dvd_bluray_items
+        op: gte
+        value: 10

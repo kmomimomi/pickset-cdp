@@ -1,0 +1,27 @@
+version: "0.0.1"
+segment:
+  name: 延滞かつタイトルにDVDを含まない
+  population: dim_members
+  set_expression:
+    kind: aggregate_subsegment
+    dataset: fact_rental_progress
+    having:
+      kind: metric
+      name: rental_count
+      op: gte
+      value: 1
+    where:
+      kind: and
+      nodes:
+      - kind: predicate
+        field: RETURN_DATE
+        op: gt
+        value:
+          kind: field
+          name: DUE_DATE
+      - kind: not
+        node:
+          kind: predicate
+          field: TITLE
+          op: ilike
+          value: '%DVD%'

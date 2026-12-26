@@ -1,0 +1,22 @@
+version: 0.0.1
+segment:
+  name: 返却済みのレンタルがあり、そのレンタルが DVD 3 点以上または会員が 40 代（会員の列が or で並ぶ）
+  population: dim_members
+  set_expression:
+    kind: attribute_subsegment
+    where:
+      kind: and
+      nodes:
+      - kind: predicate
+        field: fact_rental_progress.RETURN_DATE
+        op: is_not_null
+      - kind: or
+        nodes:
+        - kind: predicate
+          field: fact_rental_progress.DVD_BLURAY_ITEMS
+          op: gte
+          value: 3
+        - kind: predicate
+          field: AGE_GROUP
+          op: eq
+          value: 40代

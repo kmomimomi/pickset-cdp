@@ -1,0 +1,9 @@
+version: "0.0.1"
+segment:
+  name: 過去90日以内にレンタルした会員（述語エスケープハッチ・到達列タグ）
+  population: dim_members
+  set_expression:
+    kind: attribute_subsegment
+    where:
+      kind: sql
+      expression: CAST({{ fact_rental_progress.RENTAL_DATE }} AS DATE) >= CURRENT_DATE - 90

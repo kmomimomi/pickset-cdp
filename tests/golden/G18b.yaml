@@ -1,0 +1,13 @@
+version: "0.0.1"
+segment:
+  name: 明細が3件以上のレンタルを2回以上した会員（述語エスケープハッチ・自前のFROMを持つサブクエリ）
+  population: dim_members
+  set_expression:
+    kind: aggregate_subsegment
+    dataset: fact_rental_progress
+    where:
+      kind: sql
+      expression: >-
+        (SELECT COUNT(l.LINE_ID) FROM warehouse.fact_rental_lines AS l
+         WHERE l.RENTAL_ID = {{ RENTAL_ID }}) >= 3
+    having: {kind: metric, name: rental_count, op: gte, value: 2}

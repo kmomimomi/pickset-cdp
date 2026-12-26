@@ -1,0 +1,11 @@
+version: "0.0.1"
+segment:
+  name: 40代の会員（起点自身を明示修飾。G1と同じ結果）
+  population: dim_members
+  set_expression:
+    kind: attribute_subsegment
+    where:
+      kind: predicate
+      field: dim_members.AGE_GROUP
+      op: eq
+      value: 40代

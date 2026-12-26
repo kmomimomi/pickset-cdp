@@ -1,0 +1,13 @@
+version: "0.0.1"
+segment:
+  name: 返却期限を過ぎたレンタルがある会員（population起点の多側への到達のみ）
+  population: dim_members
+  set_expression:
+    kind: attribute_subsegment
+    where:
+      kind: predicate
+      field: fact_rental_progress.RETURN_DATE
+      op: gt
+      value:
+        kind: field
+        name: fact_rental_progress.DUE_DATE

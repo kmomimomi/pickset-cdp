@@ -1,0 +1,91 @@
+# authoring.md の通販モデルに dim_prefecture と、default_value の違うメトリック 3 つを足したもの。
+# test_same_set.py が使う。
+version: "0.0.1"
+
+semantic_model:
+  - name: ec
+
+    datasets:
+      - id: dim_members
+        name: dim_members
+        source: warehouse.dim_members
+        population_key: MEMBER_ID
+        fields:
+          - {name: MEMBER_ID, expression: MEMBER_ID, datatype: String}
+          - {name: MEMBERSHIP_TIER, expression: MEMBERSHIP_TIER, datatype: String}
+          - {name: PREFECTURE_ID, expression: PREFECTURE_ID, datatype: String}
+
+      - id: dim_prefecture
+        name: dim_prefecture
+        source: warehouse.dim_prefecture
+        fields:
+          - {name: PREFECTURE_ID, expression: PREFECTURE_ID, datatype: String}
+          - {name: REGION, expression: REGION, datatype: String}
+
+      - id: fact_orders
+        name: fact_orders
+        source: warehouse.fact_orders
+        fields:
+          - {name: ORDER_ID, expression: ORDER_ID, datatype: String}
+          - {name: MEMBER_ID, expression: MEMBER_ID, datatype: String}
+          - {name: ORDER_DATE, expression: ORDER_DATE, datatype: Date}
+          - {name: CHANNEL, expression: CHANNEL, datatype: String}
+          - {name: AMOUNT, expression: AMOUNT, datatype: Integer}
+
+      - id: fact_order_lines
+        name: fact_order_lines
+        source: warehouse.fact_order_lines
+        fields:
+          - {name: LINE_ID, expression: LINE_ID, datatype: String}
+          - {name: ORDER_ID, expression: ORDER_ID, datatype: String}
+          - {name: PRODUCT_ID, expression: PRODUCT_ID, datatype: String}
+          - {name: SALES_DATE, expression: SALES_DATE, datatype: Date}
+          - {name: QTY, expression: QTY, datatype: Integer}
+          - {name: AMOUNT, expression: AMOUNT, datatype: Integer}
+
+      - id: dim_products
+        name: dim_products
+        source: warehouse.dim_products
+        fields:
+          - {name: PRODUCT_ID, expression: PRODUCT_ID, datatype: String}
+          - {name: CATEGORY, expression: CATEGORY, datatype: String}
+          - {name: PRICE, expression: PRICE, datatype: Integer}
+
+      - id: fact_shipments
+        name: fact_shipments
+        source: warehouse.fact_shipments
+        fields:
+          - {name: SHIPMENT_ID, expression: SHIPMENT_ID, datatype: String}
+          - {name: ORDER_ID, expression: ORDER_ID, datatype: String}
+          - {name: STATUS, expression: STATUS, datatype: String}
+          - {name: SHIPPED_DATE, expression: SHIPPED_DATE, datatype: Date}
+
+    relationships:
+      - {name: members_to_prefecture, from: dim_members, to: dim_prefecture, cardinality: many_to_one,
+         on: [{from: PREFECTURE_ID, op: eq, to: PREFECTURE_ID}]}
+      - {name: orders_to_member, from: fact_orders, to: dim_members, cardinality: many_to_one,
+         on: [{from: MEMBER_ID, op: eq, to: MEMBER_ID}]}
+      - {name: lines_to_order, from: fact_order_lines, to: fact_orders, cardinality: many_to_one,
+         on: [{from: ORDER_ID, op: eq, to: ORDER_ID}]}
+      - {name: lines_to_product, from: fact_order_lines, to: dim_products, cardinality: many_to_one,
+         on: [{from: PRODUCT_ID, op: eq, to: PRODUCT_ID}]}
+      - {name: shipments_to_order, from: fact_shipments, to: fact_orders, cardinality: many_to_one,
+         on: [{from: ORDER_ID, op: eq, to: ORDER_ID}]}
+
+    metrics:
+      - {name: order_count, dataset: fact_orders, datatype: Integer, default_value: 0,
+         expression: COUNT(fact_orders.ORDER_ID)}
+      - {name: order_amount, dataset: fact_orders, datatype: Integer, default_value: 0,
+         expression: SUM(fact_orders.AMOUNT)}
+      - {name: item_count, dataset: fact_order_lines, datatype: Integer, default_value: 0,
+         expression: SUM(fact_order_lines.QTY)}
+      - {name: line_amount, dataset: fact_order_lines, datatype: Integer, default_value: 0,
+         expression: SUM(fact_order_lines.AMOUNT)}
+      - {name: list_price_total, dataset: fact_order_lines, datatype: Integer, default_value: 0,
+         expression: SUM(dim_products.PRICE * fact_order_lines.QTY)}
+      - {name: order_count_no_default, dataset: fact_orders, datatype: Integer,
+         expression: COUNT(fact_orders.ORDER_ID)}
+      - {name: item_count_no_default, dataset: fact_order_lines, datatype: Integer,
+         expression: SUM(fact_order_lines.QTY)}
+      - {name: order_count_default_5, dataset: fact_orders, datatype: Integer, default_value: 5,
+         expression: COUNT(fact_orders.ORDER_ID)}

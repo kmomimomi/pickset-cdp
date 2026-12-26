@@ -1,0 +1,11 @@
+version: "0.0.1"
+segment:
+  name: 会員IDの辞書順比較（M0001000以降）
+  population: dim_members
+  set_expression:
+    kind: attribute_subsegment
+    where:
+      kind: predicate
+      field: MEMBER_ID
+      op: gte
+      value: M0001000

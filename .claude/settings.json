@@ -1,0 +1,119 @@
+{
+  "env": {
+    "CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS": "1"
+  },
+  "model": "opus",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/ja-check/check-gh-command.sh\"",
+            "timeout": 35
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/ja-check/judge-on-stop.sh\"",
+            "timeout": 35
+          },
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/ja-check/check-premises.sh\"",
+            "timeout": 60
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/ja-check/snapshot.sh\"",
+            "timeout": 20
+          }
+        ]
+      }
+    ]
+  },
+  "language": "日本語で",
+  "permissions": {
+    "allow": [
+      "Bash(ls:*)",
+      "Bash(cat:*)",
+      "Bash(echo:*)",
+      "Bash(pwd:*)",
+      "Bash(cd:*)",
+      "Bash(mkdir:*)",
+      "Bash(touch:*)",
+      "Bash(cp:*)",
+      "Bash(mv:*)",
+      "Bash(find:*)",
+      "Bash(grep:*)",
+      "Bash(uv:*)",
+      "Bash(tree:*)",
+      "Bash(diff:*)",
+      "Bash(git pull:*)",
+      "Bash(git fetch:*)",
+      "Bash(snow:*)",
+      "Read(**/*.json)",
+      "Read(**/*.yml)",
+      "Read(**/*.yaml)",
+      "Read(**/*.xml)",
+      "Read(**/*.toml)",
+      "Read(**/*.md)",
+      "Read(**/*.txt)",
+      "Read(**/*.csv)",
+      "Read(**/*.log)",
+      "Read(**/*.py)",
+      "Read(**/*.java)",
+      "Read(**/*.sh)",
+      "Read(*.tf)",
+      "Read(*.hcl)",
+      "Edit(**/*.json)",
+      "Edit(**/*.yml)",
+      "Edit(**/*.yaml)",
+      "Edit(**/*.xml)",
+      "Edit(**/*.toml)",
+      "Edit(**/*.md)",
+      "Edit(**/*.txt)",
+      "Edit(**/*.csv)",
+      "Edit(**/*.log)",
+      "Edit(**/*.py)",
+      "Edit(**/*.java)",
+      "Edit(*.sh)",
+      "Edit(*.tf)",
+      "Edit(*.hcl)",
+      "Write(**/*.json)",
+      "Write(**/*.yml)",
+      "Write(**/*.yaml)",
+      "Write(**/*.xml)",
+      "Write(**/*.toml)",
+      "Write(**/*.md)",
+      "Write(**/*.txt)",
+      "Write(**/*.csv)",
+      "Write(**/*.log)",
+      "Write(**/*.py)",
+      "Write(**/*.java)",
+      "Write(*.sh)",
+      "Write(*.tf)",
+      "Write(*.hcl)",
+      "Web Search(*)"
+    ],
+    "deny": [
+      "Read(./.env)"
+    ],
+    "ask": [
+      "Bash(sudo:*)",
+      "Bash(git push:*)"
+    ]
+  }
+}

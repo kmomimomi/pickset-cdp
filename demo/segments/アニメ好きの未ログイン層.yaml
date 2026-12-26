@@ -1,0 +1,17 @@
+version: "0.0.1"
+segment:
+  name: アニメを10本以上借りたが、直近14日ログインしていない会員
+  population: dim_members
+  set_expression:
+    kind: except
+    nodes:
+      - kind: aggregate_subsegment
+        dataset: fact_rental_lines
+        where: {kind: predicate, field: dim_titles.CATEGORY, op: eq, value: アニメ}
+        having: {kind: metric, name: rental_line_count, op: gte, value: 10}
+      - kind: attribute_subsegment
+        where:
+          kind: predicate
+          field: LAST_LOGIN_AT
+          op: gte
+          value: {kind: relative_date, offset: -14, unit: day}

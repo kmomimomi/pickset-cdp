@@ -1,0 +1,11 @@
+version: "0.0.1"
+segment:
+  name: 関東地方在住の会員（population起点の一側への到達のみ）
+  population: dim_members
+  set_expression:
+    kind: attribute_subsegment
+    where:
+      kind: predicate
+      field: dim_prefecture.REGION
+      op: eq
+      value: 関東

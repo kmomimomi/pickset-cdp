@@ -1,0 +1,23 @@
+version: "0.0.1"
+segment:
+  name: 休眠リスク（過去1年で20回以上、直近30日は0回）
+  population: dim_members
+  set_expression:
+    kind: intersect
+    nodes:
+      - kind: aggregate_subsegment
+        dataset: fact_rental_progress
+        where:
+          kind: predicate
+          field: RENTAL_DATE
+          op: gt
+          value: {kind: relative_date, offset: -365, unit: day}
+        having: {kind: metric, name: rental_count, op: gte, value: 20}
+      - kind: aggregate_subsegment
+        dataset: fact_rental_progress
+        where:
+          kind: predicate
+          field: RENTAL_DATE
+          op: gt
+          value: {kind: relative_date, offset: -30, unit: day}
+        having: {kind: metric, name: rental_count, op: eq, value: 0}

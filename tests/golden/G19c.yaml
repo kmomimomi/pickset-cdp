@@ -1,0 +1,12 @@
+version: "0.0.1"
+segment:
+  name: DVDカテゴリの作品数以上の異なるタイトルをレンタルした会員（Havingエスケープハッチ・自前のFROMを持つサブクエリ）
+  population: dim_members
+  set_expression:
+    kind: aggregate_subsegment
+    dataset: fact_rental_lines
+    having:
+      kind: sql
+      expression: >-
+        COUNT(DISTINCT {{ TITLE_ID }}) >=
+        (SELECT COUNT(t.TITLE_ID) FROM warehouse.dim_titles AS t WHERE t.CATEGORY = 'DVD')

@@ -1,0 +1,19 @@
+version: "0.0.1"
+segment:
+  name: 関東地方在住かつ、返却期限を過ぎたレンタルがある会員（一側への到達と多側への到達の混在）
+  population: dim_members
+  set_expression:
+    kind: attribute_subsegment
+    where:
+      kind: and
+      nodes:
+      - kind: predicate
+        field: dim_prefecture.REGION
+        op: eq
+        value: 関東
+      - kind: predicate
+        field: fact_rental_progress.RETURN_DATE
+        op: gt
+        value:
+          kind: field
+          name: fact_rental_progress.DUE_DATE

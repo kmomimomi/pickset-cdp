@@ -1,0 +1,10 @@
+version: "0.0.1"
+segment:
+  name: 5作品以上の異なるタイトルをレンタルした会員（Havingエスケープハッチ）
+  population: dim_members
+  set_expression:
+    kind: aggregate_subsegment
+    dataset: fact_rental_lines
+    having:
+      kind: sql
+      expression: COUNT(DISTINCT {{ TITLE_ID }}) >= 5

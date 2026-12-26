@@ -1,0 +1,12 @@
+version: "0.0.1"
+segment:
+  name: 決済履歴が2件以上ある会員（id/name分離データセット）
+  population: dim_members
+  set_expression:
+    kind: aggregate_subsegment
+    dataset: fact_payments
+    having:
+      kind: metric
+      name: payment_count
+      op: gte
+      value: 2

@@ -1,0 +1,17 @@
+version: "0.0.1"
+segment:
+  name: 'メディアに破損イベントがあるレンタルを3件以上した会員（経路の形パターン3: 多側へのホップを2回）'
+  population: dim_members
+  set_expression:
+    kind: aggregate_subsegment
+    dataset: fact_rental_progress
+    having:
+      kind: metric
+      name: rental_count
+      op: gte
+      value: 3
+    where:
+      kind: predicate
+      field: fact_rental_line_events.EVENT_TYPE
+      op: eq
+      value: DAMAGED

@@ -1,0 +1,33 @@
+version: "0.0.1"
+segment:
+  name: 全会員からゴールド会員・休眠会員(30日0回)を除く
+  population: dim_members
+  set_expression:
+    kind: except
+    nodes:
+    - kind: attribute_subsegment
+      where:
+        kind: predicate
+        field: MEMBER_ID
+        op: is_not_null
+    - kind: attribute_subsegment
+      where:
+        kind: predicate
+        field: MEMBERSHIP_TIER
+        op: eq
+        value: GOLD
+    - kind: aggregate_subsegment
+      dataset: fact_rental_progress
+      having:
+        kind: metric
+        name: rental_count
+        op: eq
+        value: 0
+      where:
+        kind: predicate
+        field: RENTAL_DATE
+        op: gt
+        value:
+          kind: relative_date
+          offset: -30
+          unit: day

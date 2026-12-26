@@ -1,0 +1,5 @@
+work/*
+old-docs/*
+.venv/
+__pycache__/
+*.duckdb

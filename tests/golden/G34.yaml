@@ -1,0 +1,26 @@
+version: "0.0.1"
+segment:
+  name: '過去90日にDVDカテゴリの作品を3点以上レンタルした会員（経路の形パターン1: 一側へのホップのみ）'
+  population: dim_members
+  set_expression:
+    kind: aggregate_subsegment
+    dataset: fact_rental_lines
+    having:
+      kind: metric
+      name: rental_line_count
+      op: gte
+      value: 3
+    where:
+      kind: and
+      nodes:
+      - kind: predicate
+        field: fact_rental_progress.RENTAL_DATE
+        op: gt
+        value:
+          kind: relative_date
+          offset: -90
+          unit: day
+      - kind: predicate
+        field: dim_titles.CATEGORY
+        op: eq
+        value: DVD

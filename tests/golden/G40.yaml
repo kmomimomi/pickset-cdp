@@ -1,0 +1,19 @@
+version: 0.0.1
+segment:
+  name: 返却済みのレンタルに、タイトル T1 かつレンタル日ありの明細がある会員（明細の 2 条件を同じ明細で満たす。多側へのホップが 2 本続く）
+  population: dim_members
+  set_expression:
+    kind: attribute_subsegment
+    where:
+      kind: and
+      nodes:
+      - kind: predicate
+        field: fact_rental_progress.RETURN_DATE
+        op: is_not_null
+      - kind: predicate
+        field: fact_rental_lines.TITLE_ID
+        op: eq
+        value: T1
+      - kind: predicate
+        field: fact_rental_lines.RENTAL_DATE
+        op: is_not_null
