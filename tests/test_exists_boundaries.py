@@ -1,6 +1,7 @@
 from conftest import load_test_model, segment
 
 from pickset.compile.exists_boundaries import BooleanNode, ExistsNode, PredicateAtom, place_exists_boundaries
+from pickset.compile.resolved import ResolvedAggregateSubsegment, ResolvedAttributeSubsegment
 from pickset.compile.resolver import resolve_segment
 from pickset.segment_spec.parser import parse_segment
 from pickset.semantic_model.parser import parse_semantic_model
@@ -16,7 +17,10 @@ def _place(where, origin):
         node = {"kind": "aggregate_subsegment", "dataset": origin, "where": where,
                 "having": {"kind": "metric", "name": "rental_count", "op": "gte", "value": 1}}
     resolved = resolve_segment(parse_segment(segment(node)), model, graph)
-    return place_exists_boundaries(resolved.root.where, origin)
+    root = resolved.root
+    assert isinstance(root, ResolvedAttributeSubsegment | ResolvedAggregateSubsegment)
+    assert root.where is not None
+    return place_exists_boundaries(root.where, origin)
 
 def test_mixed_tree_splits_into_exists_and_base():
     # sql-generation.md「EXISTS境界」の例を本 model の名前に置き換えたもの
