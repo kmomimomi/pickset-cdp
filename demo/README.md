@@ -46,7 +46,7 @@ demo/
 
 | 環境変数 | 意味 |
 | --- | --- |
-| `PICKSET_DEMO_MODEL` | `claude -p` に渡すモデル名。省略時は claude の既定 |
+| `PICKSET_DEMO_MODEL` | `claude -p` に渡すモデル名。省略時は、トークン消費を抑えるために `haiku` を使う |
 | `PICKSET_DEMO_CLAUDE` | `claude` コマンドのパス |
 
 ## 割り切り

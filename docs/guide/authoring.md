@@ -548,7 +548,7 @@ having: {kind: metric, name: order_count, op: gte, value: 5}
 
 ```text
 # 起点を fact_order_lines に置く。明細 → 注文 → 配送は、一側へ辿ってから多側へ辿る経路になる
-segment-spec 検査15: set_expression.where
+segment-spec 検査15: set_expression.where.field
   fact_shipments への経路が (1:N)* → (N:1)* の形になっていません
 
 # 起点を fact_orders に置く。item_count は fact_order_lines のメトリックである

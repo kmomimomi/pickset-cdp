@@ -38,15 +38,16 @@ pickset のテストが何を確かめ、入力をどこに置き、どのコマ
 
 ### 合格の条件
 
-変更を終えたら、次の3つのコマンドがすべて成功することを確かめる。CI は無いので、手元で流す。
+変更を終えたら、次の4つのコマンドがすべて成功することを確かめる。このブランチには CI の設定が無いので、手元で流す。
 
 | コマンド | 確かめること |
 | --- | --- |
-| `uv run pytest` | テスト257件。import-linter の契約も、この中で確かめる |
+| `uv run pytest` | テスト457件。import-linter の契約も、この中で確かめる |
 | `uv run ty check src` | `src/` の型検査。`match` 文の分岐の漏れも見つける |
+| `uv run lint-imports` | import-linter の9つの契約 |
 | `uv run ruff check` | リポジトリの Python ファイルすべての lint。`src/` と `tests/` のほかに、`.claude/hooks/` のスクリプトも含む |
 
-`uv run pytest` は全件で約5秒かかる。変更した箇所に関わるテストだけを選ばず、毎回全件を流す。
+`uv run pytest` は全件で約17秒かかる。変更した箇所に関わるテストだけを選ばず、毎回全件を流す。
 
 ### 実行環境
 
@@ -59,19 +60,20 @@ pickset のテストが何を確かめ、入力をどこに置き、どのコマ
 
 ### テストの種類
 
-テストは7種類に分かれる。件数は `uv run pytest --co -q` で数えたテストの数である。パラメーター化したテストは、入力ごとに1件と数える。
+テストは8種類に分かれる。件数は `uv run pytest --co -q` で数えたテストの数である。パラメーター化したテストは、入力ごとに1件と数える。
 
 | 種類 | ファイル | 件数 | 判定 |
 | --- | --- | --- | --- |
-| golden | `test_golden.py` | 41 | 出力を正規化した SQL が、期待 SQL と一致する |
-| Negative | `test_semantic_model_parser.py`・`test_segment_spec_parser.py`・`test_resolver.py` の `test_negative` | 74 | 期待した文書と検査番号の `ValidationError` が出る |
-| 実行 | `test_duckdb.py` | 40 | 出力の SQL が DuckDB でエラー無く実行でき、結果に重複行が無い |
+| golden | `test_golden.py` | 43 | 出力を正規化した SQL が、期待 SQL と一致する |
+| Negative | `test_semantic_model_parser.py`・`test_segment_spec_parser.py`・`test_resolver.py` の `test_negative` | 75 | 期待した文書と検査番号の `ValidationError` が出る |
+| 実行 | `test_duckdb.py` | 48 | 出力の SQL が DuckDB で実行できる。golden は結果に重複行が無いことも確かめる |
+| 同じ集合 | `test_same_set.py` | 189 | 2通りの書き方の実行結果が、仕様の条件どおりに一致するか、決まった差になる |
 | 部品 | 上の3ファイルの残りと、`test_yaml_loader.py`・`test_reach_graph.py`・`test_identifiers.py`・`test_exists_boundaries.py`・`test_renderer.py` | 94 | 1つの段階の入力と出力を確かめる |
 | CLI | `test_cli.py` | 7 | 終了コードと、標準出力・標準エラーの中身 |
 | 依存の向き | `test_architecture.py` | 1 | import-linter の9つの契約を満たす |
 | 型検査と lint | ― | ― | ty と ruff が成功する |
 
-golden の41件は、40件の入力と、件数を固定する1件である。Negative の74件の内訳は、semantic model 単体が31件、Stage 1 が23件、Stage 2 が20件である。
+golden の43件は、42件の入力と、件数を固定する1件である。Negative の75件の内訳は、semantic model 単体が31件、Stage 1 が23件、Stage 2 が21件である。実行の48件は、golden の入力が42件、エスケープハッチが6件である。
 
 ### テストが入る位置
 
@@ -113,7 +115,7 @@ flowchart LR
 
 | 目標 | 確かめるテスト | 確かめていないこと |
 | --- | --- | --- |
-| 正しさ | golden 40件、Negative 73件、実行40件 | 出力の SQL を実行した結果が、期待した配信対象と一致すること。自動のテストは無い。手で確かめた記録は一部のケースだけである（[前提](#前提)を参照） |
+| 正しさ | golden 42件、Negative 75件、実行48件、同じ集合189件 | 出力の SQL を実行した結果が、期待した配信対象と一致すること。自動のテストは無い。手で確かめた記録は一部のケースだけである（[前提](#前提)を参照） |
 | 再現性 | `test_identifiers.py` が、golden の入力から作った識別子を具体的な値で固定する | 同じ入力から同じバイト列の SQL が出ること。golden は正規化してから比べるので、大小文字・引用符・空白の違いを見落とす |
 | エラーの分かりやすさ | エラーの位置（`path`）を確かめる部品のテスト（`test_error_has_path` など）、候補の有無を確かめる `test_resolver.py` の2件、標準エラーを確かめる CLI の4件 | エラーの文言。位置と候補を確かめるのは、代表の入力だけである |
 
@@ -123,7 +125,7 @@ flowchart LR
 
 ### golden
 
-`tests/golden/` の40件の入力について、出力の SQL を期待 SQL と比べる。入力は `<ID>.yaml`、期待 SQL は `<ID>.sql` に置く。semantic model は、すべてのケースで `tests/fixtures/semantic_model.yaml` を使う。
+`tests/golden/` の42件の入力について、出力の SQL を期待 SQL と比べる。入力は `<ID>.yaml`、期待 SQL は `<ID>.sql` に置く。semantic model は、すべてのケースで `tests/fixtures/semantic_model.yaml` を使う。
 
 比べる前に、出力の SQL を `conftest.normalize` で正規化する。期待 SQL のファイルは、正規化した後の形で置く。
 
@@ -143,7 +145,7 @@ flowchart LR
 | `INTERVAL` の表記 | 余分な括弧 |
 | 字下げと改行 | CTE 名と内部の別名 |
 
-`test_all_golden_files_are_listed` は、golden が40件あることを固定する。ファイルを消したときに、テストが黙って減るのを防ぐ。
+`test_all_golden_files_are_listed` は、golden が42件あることを固定する。ファイルを消したときに、テストが黙って減るのを防ぐ。
 
 `test_golden.py` の `PENDING` は、まだ実装していない golden の ID を入れる集合である。`PENDING` に入れた ID のテストは、`xfail(strict=True)` になる。通るようになったのに `PENDING` に残っていると、テストが失敗する。今は空である。
 
@@ -166,19 +168,25 @@ flowchart LR
 - `C18`（検査18）と `N9hv`（having の値に field を書く入力）は、`CASES` にだけある
 - `test-cases.md` の「5. 空けたままにするセル」の2行が、今の実装と合わない（[`why-this-test-structure.md`](./why-this-test-structure.md) の「決めていないこと」を参照）
 
-各ファイルには、Negative と逆向きの確かめもある。`test_test_model_passes` はテスト用 semantic model が検査を通ることを、`test_golden_inputs_pass` は golden の40件の入力が検査を通ることを確かめる。
+各ファイルには、Negative と逆向きの確かめもある。`test_test_model_passes` はテスト用 semantic model が検査を通ることを、`test_golden_inputs_pass` は golden の42件の入力が検査を通ることを確かめる。
 
 ### 実行
 
-golden の40件の入力から作った SQL を、DuckDB のメモリー上のデータベースで実行する。テーブルとデータは、`tests/fixtures/duckdb/schema.sql` と `data-common.sql` から作る。
+golden の42件の入力から作った SQL を、DuckDB のメモリー上のデータベースで実行する。テーブルとデータは、`tests/fixtures/duckdb/schema.sql` と `data-common.sql` から作る。
 
-判定は2つある。1つ目は、実行がエラー無く終わることである。2つ目は、結果の行に重複が無いことである。
+golden の入力の判定は2つある。1つ目は、実行がエラー無く終わることである。2つ目は、結果の行に重複が無いことである。
 
 仕様は、どのノードも `population_key` の重複なし集合を表すと定めている。重複行が無いことの判定は、この性質を最終の出力についてだけ確かめる。
 
 結果の行が、期待した配信対象と一致するかは比べない。
 
+エスケープハッチの6件は、タグの外に列の物理名を書くと実行でき、field の `name` を書くと実行時に失敗することを確かめる。
+
 `data-common.sql` の日付の多くは、`CURRENT_DATE` からの相対で作る。golden の期待 SQL のうち13件も `CURRENT_DATE` を含む。そのため、結果の行は実行した日によって変わりうる。
+
+### 同じ集合
+
+`test_same_set.py` は、集約の `where` から一側へ辿る書き方と、`intersect` で分ける書き方の SQL を DuckDB で実行し、結果を比べる。`having` が0行のキーで真にならなければ、2つは同じ集合になる。真になる場合は、差が仕様の定める会員と一致する。semantic model は `tests/fixtures/same_set/semantic_model.yaml` を使い、データは乱数の種を固定して作る。
 
 ### 部品
 
@@ -205,6 +213,7 @@ Click の `CliRunner` で `cli.cli` を呼び、終了コードと出力を確�
 | --- | --- |
 | `test_success_prints_sql` | 成功すると終了コード0で、SQL を標準出力に書く |
 | `test_validation_error_exit_1_with_path` | 検査で落ちると終了コード1で、標準エラーに検査番号・位置・候補を書く |
+| `test_unhashable_declaration_exit_1_without_traceback` | ハッシュできない宣言は終了コード1で、標準エラーに検査番号と位置を書く |
 | `test_missing_file_exit_1` | ファイルが無いと終了コード1で、標準エラーにファイル名を書く |
 | `test_bad_arguments_exit_2` | 引数が足りないと、Click が終了コード2で終わる |
 | `test_main_attaches_handler_to_pickset_only` | `cli.main` が `pickset` のロガーにだけハンドラーを付け、`sqlglot` とルートロガーのハンドラーを変えない。終了コードは0 |
@@ -215,7 +224,7 @@ Click の `CliRunner` で `cli.cli` を呼び、終了コードと出力を確�
 
 ### 型検査と lint
 
-ty は `src/` だけを型検査する。`tests/` は型検査しない。
+型検査の合格条件は `src/` だけで、指摘は0件である。範囲を指定せずに `uv run ty check` を流すと、`demo/server.py` と `tests/test_exists_boundaries.py` に計4件の指摘が出る。
 
 ruff の規則は `E`・`F`・`I` で、1行は120字までである。`tests/` では `E501`（行の長さ）・`E701`・`E702`（1行に複数の文）を外している。
 
@@ -229,27 +238,29 @@ ruff の規則は `E`・`F`・`I` で、1行は120字までである。`tests/` 
 tests/
 ├── conftest.py                  共通の読み込みと正規化
 ├── golden/
-│   ├── G<n>.yaml                golden の入力（40件）
+│   ├── G<n>.yaml                golden の入力（42件）
 │   └── G<n>.sql                 正規化した期待 SQL
 └── fixtures/
-    ├── semantic_model.yaml      すべてのテストが使う semantic model
+    ├── semantic_model.yaml      主なテストが使う semantic model
+    ├── same_set/
+    │   └── semantic_model.yaml  同じ集合とエスケープハッチの semantic model
     └── duckdb/
         ├── schema.sql           テーブルの定義
         └── data-common.sql      全ケースが共有するデータ
 ```
 
-golden の ID は、`G1`〜`G36` から `G5` を除いた35件と、`G15b`・`G19b` の2件である。`G5` は `G11` に含まれるので、ファイルを持たない。
+golden の ID は、`G1`〜`G40` から `G5` と `G37` を除いた38件と、`G15b`・`G18b`・`G19b`・`G19c` の4件である。`G5` は `G11` に含まれるので、ファイルを持たない。
 
 `conftest.py` の関数は次のとおりである。
 
 | 名前 | 中身 |
 | --- | --- |
 | `load_test_model()` | テスト用 semantic model を dict で返す。呼ぶたびに新しく読むので、書き換えてもほかのテストに影響しない |
-| `golden_ids()` | golden の ID を、文字数の順、同じ文字数なら文字列の順で返す。`G1`〜`G9`、`G10`〜`G36`、`G15b`・`G19b` の順になる |
+| `golden_ids()` | golden の ID を、文字数の順、同じ文字数なら文字列の順で返す。`G1`〜`G9`、`G10`〜`G40`、`G15b`・`G18b`・`G19b`・`G19c` の順になる |
 | `load_golden(gid)` | golden の入力を dict で返す |
 | `normalize(sql)` | golden の比較に使う正規化 |
 | `segment(set_expression, population)` | 集合式を包んで、セグメント仕様の dict を作る |
-| `golden_docs`（フィクスチャー） | golden の40件の入力のリスト |
+| `golden_docs`（フィクスチャー） | golden の42件の入力のリスト |
 
 ---
 
@@ -280,7 +291,7 @@ golden の ID は、`G1`〜`G36` から `G5` を除いた35件と、`G15b`・`G1
 
 6. `test_all_golden_files_are_listed` の件数を1つ上げる
 7. まだ実装していなければ、ID を `PENDING` に入れる。実装して通ったら消す
-8. この文書の件数（40件、38件、220件）を直す
+8. この文書の件数（42件、43件、48件、457件）を直す
 
 `test_duckdb.py` は golden のファイルを数えて流すので、足した golden も実行のテストに入る。
 
@@ -291,7 +302,7 @@ golden の ID は、`G1`〜`G36` から `G5` を除いた35件と、`G15b`・`G1
    - semantic model 単体なら、入力はテスト用 semantic model を1か所だけ書き換える関数にする。`_ds`・`_rel`・`_met` で、書き換える要素を名前で引く
    - Stage 1 と Stage 2 なら、入力は `segment` で包んだ dict にする。述語は `_p`、属性サブセグメントは `_attr` で組み立てる。集約サブセグメントは、`test_resolver.py` では `_agg`、`test_segment_spec_parser.py` では `_agg_sql_having` で組み立てる
 3. 同じ行の別の入力を足すときは、ID に小文字の接尾辞を付ける
-4. この文書の件数（60件、220件）を直す
+4. この文書の件数（75件、457件）を直す
 
 ---
 
@@ -341,10 +352,10 @@ golden の ID は、`G1`〜`G36` から `G5` を除いた35件と、`G15b`・`G1
 
 | 主張 | 出典 | 保証の強度 |
 | --- | --- | --- |
-| テストは220件で、全件が約5秒で終わる | 2026-10-22 に `uv run pytest` で数えた | **未検査。** テストを足せば変わる |
+| テストは457件で、全件が約17秒で終わる | 2026-12-27 に `uv run pytest` で数えた | **未検査。** テストを足せば変わる |
 | golden の期待 SQL の一部は、作ったときに DuckDB で実行し、選ばれた行を手で確かめた | [T19](../wayfinder/tickets/T19-fill-expected-sql.md) の「検算」。確かめたのは、全件が空でも全件でもない部分集合を返すことと、`G29`・`G8` などの個別の行である。`G19`・`G19b` は両方0件だった | **未検査。** 手作業の記録である。その後、コミット `af1c6e9` で一部の期待 SQL を直した。2026-10-22 に `G29` を実行すると `M0001000` と `M0000200` が返った。T19 の記録には `M0001000` だけとある。期待 SQL を使わない集計でも、明細を3件持つ会員はこの2人なので、記録の書き漏らしである |
 | 正規化は、比較の左右・`AND` と `OR` の項の順序・余分な括弧・CTE 名の違いを吸収しない | [T15](../wayfinder/tickets/T15-golden-comparison.md) の決定2。sqlglot 30.18.0 で実測 | **未検査。** sqlglot 30.19.0 で吸収しないことを確かめるテストは無い |
 | 一側への JOIN の別名は、1つ前の別名・関係の `on`・到達先の物理テーブル名から作り、CTE 名はセグメント仕様の宣言だけから作る | [`sql-generation.md`](../spec/sql-generation.md)「3. 識別子」。`src/pickset/identifiers.py` の `chain_alias` と `subsegment_hash_input` | **未検査。** `test_identifiers.py` は具体的な値を固定するだけで、何が入力かは確かめない |
-| `data-common.sql` の日付の多くは `CURRENT_DATE` からの相対で、golden の期待 SQL のうち13件が `CURRENT_DATE` を含む | 2026-10-22 に `grep` で数えた | **未検査。** データや golden を変えれば変わる |
+| `data-common.sql` の日付の多くは `CURRENT_DATE` からの相対で、golden の期待 SQL のうち13件が `CURRENT_DATE` を含む | 2026-12-27 に `grep` で数えた | **未検査。** データや golden を変えれば変わる |
 | ty は `match` 文の分岐の漏れを `assert_never` で見つける | 2026-10-22 に ty 0.0.90 で、手元で確かめた | **未検査。** バージョンを上げると崩れうる |
-| CI もリモートのリポジトリも無い | どの文書にも書かれていない。2026-10-22 時点で、`.github/` が無く、`git remote -v` の結果が空である | **未検査。** CI やリモートを置けば崩れる |
+| このブランチに CI の設定は無い。CI は別のブランチにあり、未マージである | 2026-12-27 時点で、`.github/` が無い。`factory/001-gate-hardening` のコミット `0af2ad1` に `.github/workflows/ci.yml` がある | **未検査。** マージすれば崩れる |
