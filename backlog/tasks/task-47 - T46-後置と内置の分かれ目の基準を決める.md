@@ -4,10 +4,10 @@ title: T46 後置と内置の分かれ目の基準を決める
 status: To Do
 assignee: []
 created_date: '2026-12-26T18:16:42Z'
-updated_date: '2026-12-26T18:42:17Z'
+updated_date: '2026-12-28T07:13:27Z'
 field_updated_at:
   labels: '2026-12-26T18:39:07.384Z'
-  content: '2026-12-26T18:42:17.471Z'
+  content: '2026-12-28T07:13:27.323Z'
 labels:
   - wayfinder:grilling
 milestone: m-2
@@ -80,3 +80,14 @@ SELECT contract_id FROM contracts_y INTERSECT SELECT contract_id FROM lifted
 - [ ] #4 判定の単位を「条件の主語」に取る指針をモデリングガイドに書くか決める（書くなら別チケット）
 - [ ] #5 決定を Resolution に書く。述語の再利用を避けられない例があれば書き写す
 <!-- AC:END -->
+
+## Definition of Done
+<!-- DOD:BEGIN -->
+- [ ] #1 受け入れ条件をすべて確認した
+- [ ] #2 uv run pytest、uv run ruff check、uv run lint-imports、uv run ty check、backlog doctor が成功する
+- [ ] #3 決定を伴う場合は、決定と理由を Final Summary か backlog decision に記録した（チケット本文の「Resolution」は Final Summary に書く）
+- [ ] #4 Final Summary に、変更点、理由、実行した確認と結果、申し送りを書いた
+- [ ] #5 未回答の質問が無い
+- [ ] #6 残った問題を新しいチケットにした
+- [ ] #7 工場長が受入試験のケースを消化し、受入OKにした
+<!-- DOD:END -->

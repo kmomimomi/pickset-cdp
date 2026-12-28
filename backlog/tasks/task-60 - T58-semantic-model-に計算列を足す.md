@@ -1,14 +1,16 @@
 ---
 id: TASK-60
 title: T58 semantic model に計算列を足す
-status: 対応待ち
-assignee: []
+status: In Progress
+assignee:
+  - '@職人-60'
 created_date: '2026-12-26T18:16:51Z'
-updated_date: '2026-12-28T06:22:25Z'
+updated_date: '2026-12-28T07:13:29Z'
 field_updated_at:
+  status: '2026-12-28T07:13:07.868Z'
+  assignee: '2026-12-28T07:13:07.868Z'
   labels: '2026-12-26T18:39:12.119Z'
-  content: '2026-12-28T06:22:25.911Z'
-  status: '2026-12-28T06:22:25.911Z'
+  content: '2026-12-28T07:13:29.443Z'
 labels:
   - wayfinder:grilling
 milestone: m-1
@@ -24,6 +26,9 @@ workflow_history:
   - at: '2026-12-28T06:22:25Z'
     from: To Do
     status: 対応待ち
+  - at: '2026-12-28T07:13:07Z'
+    from: 対応待ち
+    status: In Progress
 ---
 
 ## Description
@@ -179,11 +184,43 @@ T28 のセッションで、ユーザーが決めた。T28 の Resolution の「
 - [ ] #6 行レベルの計算列の式で、Fields の「単純な列参照のみ」をどこまで緩めるか決める（JSON の値の取り出し、末尾の取り出しを含む）
 - [ ] #7 集約する元の行が無いときに何を返すか決める（メトリックの default_value と揃えるか）
 - [ ] #8 仕様に入れるか決める（入れるなら docs/spec/、test-cases.md、golden ファイルまで作る）
-- [ ] #9 【下書き・発注者チェック待ち】仕様に入れる場合は、用語を CONTEXT.md に足し、authoring.md「メトリックと述語が別々の子を要る問い」を書き直す（書き直しを別チケットにするなら起票する）
+- [ ] #9 仕様に入れる場合は、用語を CONTEXT.md に足し、authoring.md「メトリックと述語が別々の子を要る問い」を書き直す（書き直しを別チケットにするなら起票する）
 <!-- AC:END -->
+
+## Definition of Done
+<!-- DOD:BEGIN -->
+- [ ] #1 受け入れ条件をすべて確認した
+- [ ] #2 uv run pytest、uv run ruff check、uv run lint-imports、uv run ty check、backlog doctor が成功する
+- [ ] #3 決定を伴う場合は、決定と理由を Final Summary か backlog decision に記録した（チケット本文の「Resolution」は Final Summary に書く）
+- [ ] #4 Final Summary に、変更点、理由、実行した確認と結果、申し送りを書いた
+- [ ] #5 未回答の質問が無い
+- [ ] #6 残った問題を新しいチケットにした
+- [ ] #7 工場長が受入試験のケースを消化し、受入OKにした
+<!-- DOD:END -->
 
 ## Implementation Notes
 
 <!-- SECTION:NOTES:BEGIN -->
-ネクストアクション: 発注者が受け入れ条件の下書き（【下書き・発注者チェック待ち】の項目）と、既存の項目をチェックして承認する。
+ネクストアクション: 班長が割り当てた職人が作業する。
 <!-- SECTION:NOTES:END -->
+
+## Comments
+
+<!-- COMMENTS:BEGIN -->
+created: 2026-12-28T06:58:38Z
+
+---
+
+この受け入れ条件でOKです。
+
+---
+
+author: @班長
+created: 2026-12-28T07:12:57Z
+
+---
+
+発注者が 2026-12-28 の Comment で受け入れ条件を承認した。
+
+---
+<!-- COMMENTS:END -->

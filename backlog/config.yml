@@ -16,3 +16,4 @@ auto_assign_document_ids: true
 check_active_branches: true
 active_branch_days: 0
 task_prefix: "task"
+definition_of_done: ["受け入れ条件をすべて確認した", "uv run pytest、uv run ruff check、uv run lint-imports、uv run ty check、backlog doctor が成功する", "決定を伴う場合は、決定と理由を Final Summary か backlog decision に記録した（チケット本文の「Resolution」は Final Summary に書く）", "Final Summary に、変更点、理由、実行した確認と結果、申し送りを書いた", "未回答の質問が無い", "残った問題を新しいチケットにした", "工場長が受入試験のケースを消化し、受入OKにした"]

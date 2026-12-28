@@ -1,14 +1,14 @@
 ---
 id: TASK-44
 title: T43 月単位の relative_date を足すか決める
-status: 対応待ち
+status: To Do
 assignee: []
 created_date: '2026-12-26T18:16:40Z'
-updated_date: '2026-12-28T06:22:24Z'
+updated_date: '2026-12-28T07:13:26Z'
 field_updated_at:
+  status: '2026-12-28T07:13:12.472Z'
   labels: '2026-12-26T18:39:06.207Z'
-  content: '2026-12-28T06:22:24.540Z'
-  status: '2026-12-28T06:22:24.540Z'
+  content: '2026-12-28T07:13:26.252Z'
 labels:
   - wayfinder:grilling
 milestone: m-1
@@ -24,6 +24,13 @@ workflow_history:
   - at: '2026-12-28T06:22:24Z'
     from: To Do
     status: 対応待ち
+  - at: '2026-12-28T06:46:02Z'
+    checked: {ac: [2]}
+  - at: '2026-12-28T06:46:02Z'
+    unchecked: {ac: [2]}
+  - at: '2026-12-28T07:13:12Z'
+    from: 対応待ち
+    status: To Do
 ---
 
 ## Description
@@ -84,13 +91,48 @@ T41 を待つのは、「当月」が基準日で変わるためである。月�
 - [ ] #4 月の境界の補正を仕様で扱うか、モデル側に任せるか決める
 - [ ] #5 T13 の描画規則と型の扱いを月にも広げられるか決める
 - [ ] #6 「N か月目」をこのチケットの範囲に含めるか決める
-- [ ] #7 【下書き・発注者チェック待ち】入れる場合は segment-spec.md と sql-generation.md に反映し、test-cases.md の行と golden ファイルを PENDING に入れる
-- [ ] #8 【下書き・発注者チェック待ち】入れる場合は月末の日付の計算結果を DuckDB で実測して記録する
-- [ ] #9 【下書き・発注者チェック待ち】「N か月目」を範囲に含めない場合は、マップの Not yet specified に書く
+- [ ] #7 入れる場合は segment-spec.md と sql-generation.md に反映し、test-cases.md の行と golden ファイルを PENDING に入れる
+- [ ] #8 入れる場合は月末の日付の計算結果を DuckDB で実測して記録する
+- [ ] #9 「N か月目」を範囲に含めない場合は、マップの Not yet specified に書く
+- [ ] #10 月の数え方を1つに絞るか、書き手が選べる仕様にするかを検討して決める
 <!-- AC:END -->
+
+## Definition of Done
+<!-- DOD:BEGIN -->
+- [ ] #1 受け入れ条件をすべて確認した
+- [ ] #2 uv run pytest、uv run ruff check、uv run lint-imports、uv run ty check、backlog doctor が成功する
+- [ ] #3 決定を伴う場合は、決定と理由を Final Summary か backlog decision に記録した（チケット本文の「Resolution」は Final Summary に書く）
+- [ ] #4 Final Summary に、変更点、理由、実行した確認と結果、申し送りを書いた
+- [ ] #5 未回答の質問が無い
+- [ ] #6 残った問題を新しいチケットにした
+- [ ] #7 工場長が受入試験のケースを消化し、受入OKにした
+<!-- DOD:END -->
 
 ## Implementation Notes
 
 <!-- SECTION:NOTES:BEGIN -->
-ネクストアクション: 発注者が受け入れ条件の下書き（【下書き・発注者チェック待ち】の項目）と、既存の項目をチェックして承認する。
+ネクストアクション: 依存するチケットの完了を待って班長が着手する。
 <!-- SECTION:NOTES:END -->
+
+## Comments
+
+<!-- COMMENTS:BEGIN -->
+created: 2026-12-28T06:47:22Z
+
+---
+
+> 月の数え方を決める（6 か月前の同じ日 / 6 か月前の月初。月末の扱いを含む）
+
+これを一つに絞らねばならないでしょうか？これすらも選択可能とするような仕様とするべきか？も検討のテーマとして条件に入れてください。
+
+---
+
+author: @班長
+created: 2026-12-28T07:13:02Z
+
+---
+
+発注者の指示を受けて、数え方を選択可能にするかの条件を追加し、下書きの印を外した。依存する TASK-42 の完了後に着手する。
+
+---
+<!-- COMMENTS:END -->

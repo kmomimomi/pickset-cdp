@@ -1,14 +1,14 @@
 ---
 id: TASK-41
 title: T40 値だけを替える複製をパラメータで支えるか決める
-status: 対応待ち
+status: To Do
 assignee: []
 created_date: '2026-12-26T18:16:38Z'
-updated_date: '2026-12-28T06:22:22Z'
+updated_date: '2026-12-28T07:13:25Z'
 field_updated_at:
+  status: '2026-12-28T07:13:11.639Z'
   labels: '2026-12-26T18:39:05.044Z'
-  content: '2026-12-28T06:22:22.467Z'
-  status: '2026-12-28T06:22:22.467Z'
+  content: '2026-12-28T07:13:25.539Z'
 labels:
   - wayfinder:grilling
 milestone: m-1
@@ -25,6 +25,9 @@ workflow_history:
   - at: '2026-12-28T06:22:22Z'
     from: To Do
     status: 対応待ち
+  - at: '2026-12-28T07:13:11Z'
+    from: 対応待ち
+    status: To Do
 ---
 
 ## Description
@@ -80,11 +83,46 @@ pickset のメトリックは、パラメータを持たない（`semantic-model
 - [ ] #3 T39 の部品参照に引数を渡すか決める
 - [ ] #4 配信日から計算できる値をパラメータで扱うか決める（月単位の relative_date で足りるか）
 - [ ] #5 入れる場合は仕様と golden ファイルに反映し、入れない場合はガイドに運用を書くチケットを足す
-- [ ] #6 【下書き・発注者チェック待ち】入れる場合は test-cases.md に行を足し、golden ファイルを tests/test_golden.py の PENDING に入れる
+- [ ] #6 入れる場合は test-cases.md に行を足し、golden ファイルを tests/test_golden.py の PENDING に入れる
 <!-- AC:END -->
+
+## Definition of Done
+<!-- DOD:BEGIN -->
+- [ ] #1 受け入れ条件をすべて確認した
+- [ ] #2 uv run pytest、uv run ruff check、uv run lint-imports、uv run ty check、backlog doctor が成功する
+- [ ] #3 決定を伴う場合は、決定と理由を Final Summary か backlog decision に記録した（チケット本文の「Resolution」は Final Summary に書く）
+- [ ] #4 Final Summary に、変更点、理由、実行した確認と結果、申し送りを書いた
+- [ ] #5 未回答の質問が無い
+- [ ] #6 残った問題を新しいチケットにした
+- [ ] #7 工場長が受入試験のケースを消化し、受入OKにした
+<!-- DOD:END -->
 
 ## Implementation Notes
 
 <!-- SECTION:NOTES:BEGIN -->
-ネクストアクション: 発注者が受け入れ条件の下書き（【下書き・発注者チェック待ち】の項目）と、既存の項目をチェックして承認する。
+ネクストアクション: 依存するチケットの完了を待って班長が着手する。
 <!-- SECTION:NOTES:END -->
+
+## Comments
+
+<!-- COMMENTS:BEGIN -->
+created: 2026-12-28T06:41:53Z
+
+---
+
+私の意見としては、「テンプレートは入れない」で良さそうに思います。
+定義の複製はどちらかといえばUI側の仕事だと思いました。
+
+受入条件については違和感ありません。
+
+---
+
+author: @班長
+created: 2026-12-28T07:12:57Z
+
+---
+
+発注者が 2026-12-28 の Comment で受け入れ条件を承認した。意見は「テンプレートは入れない」で、定義の複製は UI 側の仕事。TASK-39 と TASK-44 の完了後に着手する。
+
+---
+<!-- COMMENTS:END -->
