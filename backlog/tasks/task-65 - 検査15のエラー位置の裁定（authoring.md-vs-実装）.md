@@ -1,13 +1,13 @@
 ---
 id: TASK-65
 title: 検査15のエラー位置の裁定（authoring.md vs 実装）
-status: In Progress
+status: Done
 assignee: []
 created_date: '2026-12-27T12:38:51Z'
-updated_date: '2026-12-27T23:57:52Z'
+updated_date: '2026-12-28T03:33:39Z'
 field_updated_at:
-  content: '2026-12-27T23:57:52.066Z'
-  status: '2026-12-27T23:57:52.066Z'
+  status: '2026-12-28T03:33:39.008Z'
+  content: '2026-12-28T03:33:39.008Z'
 labels: []
 dependencies: []
 ordinal: 65000
@@ -18,6 +18,10 @@ workflow_history:
     from: To Do
     status: In Progress
     checked: {ac: [1, 2]}
+  - at: '2026-12-28T03:33:39Z'
+    from: In Progress
+    status: Done
+    checked: {ac: [3], dod: [3]}
 ---
 
 ## Description
@@ -30,14 +34,14 @@ docs/guide/authoring.md は検査15のエラー位置を set_expression.where �
 <!-- AC:BEGIN -->
 - [x] #1 裁定が記録されている
 - [x] #2 文書と実装が一致している
-- [ ] #3 xfailが外れてテストが通る
+- [x] #3 xfailが外れてテストが通る
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
 - [x] #1 裁定がチケットに記録されている
 - [x] #2 ガイドと実装のエラー位置が一致している
-- [ ] #3 ガイドの例のテストから xfail を外し、テストが通る
+- [x] #3 ガイドの例のテストから xfail を外し、テストが通る
 <!-- DOD:END -->
 
 ## Implementation Notes
@@ -72,3 +76,9 @@ created: 2026-12-27T12:43:59Z
 
 ---
 <!-- COMMENTS:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+0af2ad1 をマージした（競合なし）。検査15の xfail を外し、pytest 482件がすべて通った。
+<!-- SECTION:FINAL_SUMMARY:END -->

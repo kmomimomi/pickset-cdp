@@ -374,9 +374,6 @@ def test_authoring_documented_errors():
         _assert_documented_error("authoring.md", _base_model(), case)
 
 
-# ガイドは位置を `set_expression.where` と書くが、実装は `set_expression.where.field` を返す。
-# strict なので、ガイドを直すとこのテストが失敗する。直したら xfail を外す
-@pytest.mark.xfail(strict=True, reason="authoring.md の検査15のエラー文が実装と違う")
 def test_authoring_documented_error_of_check_15():
     shipped = {"kind": "predicate", "field": "fact_shipments.STATUS", "op": "eq", "value": "delivered"}
     _assert_documented_error("authoring.md", _base_model(), _aggregate("fact_order_lines", "item_count", shipped))

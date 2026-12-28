@@ -1,13 +1,13 @@
 ---
 id: TASK-67
 title: test-structure.mdの陳腐化を直す
-status: In Progress
+status: Done
 assignee: []
 created_date: '2026-12-27T12:38:57Z'
-updated_date: '2026-12-27T23:57:52Z'
+updated_date: '2026-12-28T03:33:39Z'
 field_updated_at:
-  content: '2026-12-27T23:57:52.747Z'
-  status: '2026-12-27T23:57:52.747Z'
+  status: '2026-12-28T03:33:39.336Z'
+  content: '2026-12-28T03:33:39.336Z'
 labels: []
 dependencies: []
 ordinal: 67000
@@ -18,6 +18,10 @@ workflow_history:
     from: To Do
     status: In Progress
     checked: {ac: [1]}
+  - at: '2026-12-28T03:33:39Z'
+    from: In Progress
+    status: Done
+    checked: {dod: [2]}
 ---
 
 ## Description
@@ -34,7 +38,7 @@ docs/architecture/test-structure.md が「CIは無い」「テスト257件」「
 ## Definition of Done
 <!-- DOD:BEGIN -->
 - [x] #1 test-structure.md がこのブランチの現状と一致している
-- [ ] #2 CI がある状態の記述（482件、ty 0件）に更新されている
+- [x] #2 CI がある状態の記述（482件、ty 0件）に更新されている
 <!-- DOD:END -->
 
 ## Implementation Notes
@@ -61,6 +65,12 @@ created: 2026-12-27T12:44:00Z
 
 ---
 <!-- COMMENTS:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+0af2ad1 の取り込み後の状態に test-structure.md を合わせた（CI あり、テスト482件、ty check 0件）。why-this-test-structure.md の「CI は置かない」などの古い記述は対象外のため残っている。
+<!-- SECTION:FINAL_SUMMARY:END -->
 
 ## Questions & answers
 
