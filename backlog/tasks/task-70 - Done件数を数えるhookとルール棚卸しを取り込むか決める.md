@@ -5,11 +5,11 @@ status: 受入待ち
 assignee:
   - '@職人-70'
 created_date: '2026-12-28T03:36:23Z'
-updated_date: '2026-12-28T07:35:14Z'
+updated_date: '2026-12-28T07:41:27Z'
 field_updated_at:
   status: '2026-12-28T07:22:31.031Z'
   assignee: '2026-12-28T07:13:09.530Z'
-  content: '2026-12-28T07:35:14.261Z'
+  content: '2026-12-28T07:41:27.191Z'
 labels: []
 dependencies: []
 modified_files:
@@ -132,6 +132,16 @@ Definition of Done
 差分: backlog/hooks/count-done.py (Done の件数を数える)、backlog/config.yml と .claude/settings.json (hook の呼び出し)、backlog/rule-review/counted.tsv (記録)、groma の2ファイル (構成図)、このチケット。
 ゲート: 作業ブランチに main (41ab6eb) を取り込んだ使い捨てのコピーで実施した。pytest 482件成功、ruff check、lint-imports (9 kept)、ty check、backlog doctor も成功。
 CI: eac180f は success。このコメントより後のコミットは別に報告する。
+
+---
+
+author: @班長
+created: 2026-12-28T07:41:27Z
+
+---
+
+工場長の受入判定 (2026-12-28): 受入OK。
+ケース5はマージ後に実施し、結果を記録する。マージ条件の例外として工場長が認める。
 
 ---
 <!-- COMMENTS:END -->
