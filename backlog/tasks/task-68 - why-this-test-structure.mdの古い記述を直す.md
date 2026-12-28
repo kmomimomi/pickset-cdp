@@ -5,11 +5,11 @@ status: 受入待ち
 assignee:
   - '@職人-68'
 created_date: '2026-12-28T03:36:22Z'
-updated_date: '2026-12-28T07:22:47Z'
+updated_date: '2026-12-28T07:35:13Z'
 field_updated_at:
   status: '2026-12-28T07:22:26.863Z'
   assignee: '2026-12-28T07:13:08.723Z'
-  content: '2026-12-28T07:22:47.254Z'
+  content: '2026-12-28T07:35:13.675Z'
 labels: []
 dependencies: []
 modified_files:
@@ -95,6 +95,44 @@ created: 2026-12-28T07:12:58Z
 ---
 
 発注者が 2026-12-28 の Comment で受け入れ条件を承認した。「現状と一致している」が何を指すかを発注者に説明する。説明: CI の記述が .github/workflows の内容と同じで、テストの構成と件数の記述が tests/ の中身と同じであること。
+
+---
+
+author: @班長
+created: 2026-12-28T07:35:13Z
+
+---
+
+受入試験の実施結果
+実施日: 2026-12-28。実施者: @班長。判定欄は班長の確認結果で、受入の判定は工場長が行う。
+
+受入試験ケース
+1. 合格: ci.yml と記述は一致する (push と pull_request、4コマンド、ubuntu-latest、Python 3.12、uv sync --locked)。
+2. 不合格: 件数は tests/ と一致する (482件、golden 42件、semantic model の Negative 31件、エスケープハッチ6件)。しかし test-structure.md と次の3点が矛盾する。
+ - 形の崩れた semantic model: test-structure.md は「Python の例外がそのまま出る」。本書とコードは検査14で落ちる。
+ - UPDATE と DELETE: test-structure.md は「検査12を通る」。本書とコードは、通るのは集約関数を含む文だけ。
+ - 検査番号: test-structure.md は semantic model の検査を1〜13とする。本書とコードには検査14がある。
+ 直すのは test-structure.md の側で、TASK-73 (対応待ち) の範囲。ケースを件数と構成だけの比較と読むなら合格になる。
+3. 合格: 直した箇所と根拠の一覧、「現状と一致している」の説明がある。
+
+受け入れ条件
+- #1 合格: 説明されている範囲 (CI、テストの構成と件数) と、決めていないことの今の動きはコードと一致する。
+- #2 合格。
+- #3 不合格 (ケース2と同じ理由)。チェックは付いたままにした。
+- #4 合格。
+
+Definition of Done
+- #1 未達: 受け入れ条件 #3 による。
+- #2 合格。
+- #3 合格: 決定なしと書かれている。
+- #4 合格: ただし「未チケット」の記述は古い。残課題は main の TASK-73 と TASK-74 に起票済み。
+- #5 合格: このチケットに未回答の質問は無い。
+- #6 合格: ただし「空けたままにするセル」の2行は TASK-73 の本文に無い。
+- #7 工場長の判定待ち。
+
+差分: docs/architecture/why-this-test-structure.md (古い記述の修正) と、このチケット。
+ゲート: 作業ブランチに main (41ab6eb) を取り込んだ使い捨てのコピーで実施した。pytest 482件成功、ruff check、lint-imports (9 kept)、ty check、backlog doctor も成功。
+CI: 5ddc02c は success。このコメントより後のコミットは別に報告する。
 
 ---
 <!-- COMMENTS:END -->
