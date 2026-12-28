@@ -1,13 +1,14 @@
 ---
 id: TASK-43
 title: T42 配信日で対象を絞る条件を仕様で支えるか決める
-status: To Do
+status: 対応待ち
 assignee: []
 created_date: '2026-12-26T18:16:39Z'
-updated_date: '2026-12-26T18:42:15Z'
+updated_date: '2026-12-28T06:22:23Z'
 field_updated_at:
   labels: '2026-12-26T18:39:05.816Z'
-  content: '2026-12-26T18:42:15.954Z'
+  content: '2026-12-28T06:22:23.854Z'
+  status: '2026-12-28T06:22:23.854Z'
 labels:
   - wayfinder:grilling
 milestone: m-1
@@ -20,6 +21,9 @@ ordinal: 43000
 workflow_history:
   - at: '2026-12-26T18:16:40Z'
     status: To Do
+  - at: '2026-12-28T06:22:23Z'
+    from: To Do
+    status: 対応待ち
 ---
 
 ## Description
@@ -110,4 +114,11 @@ where:
 - [ ] #3 一致しない日に 0 件を返すことを仕様の文で保証するか決める
 - [ ] #4 直書きの日付を人が書き換える運用を T40 で扱うか決める
 - [ ] #5 T35 にガイドに書く形を申し送る（Orchestration なら T35 も閉じて Out of scope に書く）
+- [ ] #6 【下書き・発注者チェック待ち】仕様に入れる場合は segment-spec.md と sql-generation.md に反映し、golden ファイルを PENDING に入れる
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+ネクストアクション: 発注者が受け入れ条件の下書き（【下書き・発注者チェック待ち】の項目）と、既存の項目をチェックして承認する。
+<!-- SECTION:NOTES:END -->

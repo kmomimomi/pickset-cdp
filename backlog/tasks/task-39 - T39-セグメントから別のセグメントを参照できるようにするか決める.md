@@ -1,13 +1,14 @@
 ---
 id: TASK-39
 title: T39 セグメントから別のセグメントを参照できるようにするか決める
-status: To Do
+status: 対応待ち
 assignee: []
 created_date: '2026-12-26T18:16:36Z'
-updated_date: '2026-12-26T18:42:14Z'
+updated_date: '2026-12-28T06:22:21Z'
 field_updated_at:
   labels: '2026-12-26T18:39:04.655Z'
-  content: '2026-12-26T18:42:14.820Z'
+  content: '2026-12-28T06:22:21.740Z'
+  status: '2026-12-28T06:22:21.740Z'
 labels:
   - wayfinder:grilling
 milestone: m-1
@@ -21,6 +22,9 @@ ordinal: 39000
 workflow_history:
   - at: '2026-12-26T18:16:37Z'
     status: To Do
+  - at: '2026-12-28T06:22:21Z'
+    from: To Do
+    status: 対応待ち
 ---
 
 ## Description
@@ -83,4 +87,13 @@ workflow_history:
 - [ ] #5 生成 SQL の形を決める（参照ノードが独自の CTE を持つ / 定義を展開してから今の規則で描く）
 - [ ] #6 部品と完成形を区別するか、部品だけのファイルを出力から外す方法を決める
 - [ ] #7 入れる場合は仕様、CONTEXT.md、test-cases.md、golden ファイルを足す
+- [ ] #8 【下書き・発注者チェック待ち】決定と、選ばなかった案の理由をチケットに記録する
+- [ ] #9 【下書き・発注者チェック待ち】入れる場合は golden ファイルを tests/test_golden.py の PENDING に入れる
+- [ ] #10 【下書き・発注者チェック待ち】入れる場合で TASK-32 が Done なら、部品参照で除外を書く形をガイドに足すチケットを起票する
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+ネクストアクション: 発注者が受け入れ条件の下書き（【下書き・発注者チェック待ち】の項目）と、既存の項目をチェックして承認する。
+<!-- SECTION:NOTES:END -->

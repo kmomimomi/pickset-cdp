@@ -1,13 +1,14 @@
 ---
 id: TASK-41
 title: T40 値だけを替える複製をパラメータで支えるか決める
-status: To Do
+status: 対応待ち
 assignee: []
 created_date: '2026-12-26T18:16:38Z'
-updated_date: '2026-12-26T18:42:15Z'
+updated_date: '2026-12-28T06:22:22Z'
 field_updated_at:
   labels: '2026-12-26T18:39:05.044Z'
-  content: '2026-12-26T18:42:15.171Z'
+  content: '2026-12-28T06:22:22.467Z'
+  status: '2026-12-28T06:22:22.467Z'
 labels:
   - wayfinder:grilling
 milestone: m-1
@@ -21,6 +22,9 @@ ordinal: 41000
 workflow_history:
   - at: '2026-12-26T18:16:38Z'
     status: To Do
+  - at: '2026-12-28T06:22:22Z'
+    from: To Do
+    status: 対応待ち
 ---
 
 ## Description
@@ -76,4 +80,11 @@ pickset のメトリックは、パラメータを持たない（`semantic-model
 - [ ] #3 T39 の部品参照に引数を渡すか決める
 - [ ] #4 配信日から計算できる値をパラメータで扱うか決める（月単位の relative_date で足りるか）
 - [ ] #5 入れる場合は仕様と golden ファイルに反映し、入れない場合はガイドに運用を書くチケットを足す
+- [ ] #6 【下書き・発注者チェック待ち】入れる場合は test-cases.md に行を足し、golden ファイルを tests/test_golden.py の PENDING に入れる
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+ネクストアクション: 発注者が受け入れ条件の下書き（【下書き・発注者チェック待ち】の項目）と、既存の項目をチェックして承認する。
+<!-- SECTION:NOTES:END -->
