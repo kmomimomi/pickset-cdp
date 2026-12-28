@@ -5,12 +5,12 @@ status: In Progress
 assignee:
   - '@職人-60'
 created_date: '2026-12-26T18:16:51Z'
-updated_date: '2026-12-28T07:13:29Z'
+updated_date: '2026-12-28T07:21:17Z'
 field_updated_at:
   status: '2026-12-28T07:13:07.868Z'
   assignee: '2026-12-28T07:13:07.868Z'
   labels: '2026-12-26T18:39:12.119Z'
-  content: '2026-12-28T07:13:29.443Z'
+  content: '2026-12-28T07:21:17.497Z'
 labels:
   - wayfinder:grilling
 milestone: m-1
@@ -29,6 +29,8 @@ workflow_history:
   - at: '2026-12-28T07:13:07Z'
     from: 対応待ち
     status: In Progress
+  - at: '2026-12-28T07:21:17Z'
+    checked: {dod: [2, 4]}
 ---
 
 ## Description
@@ -190,18 +192,33 @@ T28 のセッションで、ユーザーが決めた。T28 の Resolution の「
 ## Definition of Done
 <!-- DOD:BEGIN -->
 - [ ] #1 受け入れ条件をすべて確認した
-- [ ] #2 uv run pytest、uv run ruff check、uv run lint-imports、uv run ty check、backlog doctor が成功する
+- [x] #2 uv run pytest、uv run ruff check、uv run lint-imports、uv run ty check、backlog doctor が成功する
 - [ ] #3 決定を伴う場合は、決定と理由を Final Summary か backlog decision に記録した（チケット本文の「Resolution」は Final Summary に書く）
-- [ ] #4 Final Summary に、変更点、理由、実行した確認と結果、申し送りを書いた
+- [x] #4 Final Summary に、変更点、理由、実行した確認と結果、申し送りを書いた
 - [ ] #5 未回答の質問が無い
 - [ ] #6 残った問題を新しいチケットにした
 - [ ] #7 工場長が受入試験のケースを消化し、受入OKにした
 <!-- DOD:END -->
 
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. 仕様（docs/spec/）、用語集、ガイド、T28（TASK-27）の Resolution、コード（semantic_model、compile）を読み、前提を確かめる。
+2. 受け入れ条件 #1〜#8 の決定案を作る。選ばなかった案と理由を付ける。
+3. 提案の SQL を手で書き、DuckDB で実行する。C1、C2、二段集約が、いまのエスケープハッチや直接の SQL と同じ会員を返すか確かめる。
+4. 現行の読み込みと sqlglot が提案の宣言や式をどう扱うかを確かめる。
+5. Final Summary に決定案を書き、発注者の判断が要る点を task ask で聞く。docs/spec/ と src/ は変更しない。
+<!-- SECTION:PLAN:END -->
+
 ## Implementation Notes
 
 <!-- SECTION:NOTES:BEGIN -->
 ネクストアクション: 班長が割り当てた職人が作業する。
+
+受入試験ケース
+1. Final Summary を読む。期待: 受け入れ条件 #1〜#8 のそれぞれに、決定案、選ばなかった案、理由がある。
+2. C1、C2、二段集約の例を確かめる。期待: 提案の書き方で3つとも表せる。
+3. git diff main を見る。期待: 発注者の承認前は docs/spec/ が変わっていない。
 <!-- SECTION:NOTES:END -->
 
 ## Comments
@@ -224,3 +241,255 @@ created: 2026-12-28T07:12:57Z
 
 ---
 <!-- COMMENTS:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+# TASK-60 計算列の決定案（発注者の承認待ち）
+
+semantic model に「集計の計算列」と「行レベルの計算列」を足し、仕様に入れることを提案します。どちらもデータセットの `fields` に書きます。`docs/spec/` と `src/` は変えていません。
+
+## 決定案の一覧
+
+| # | 論点 | 案 | 選ばなかった案と理由 |
+| --- | --- | --- | --- |
+| 1 | 用語 | 「計算列」。種類は「集計の計算列」「行レベルの計算列」 | 「派生列」: SQL の派生テーブル（FROM 句のサブクエリ）と紛れる。「仮想列」: DB 製品の列機能と紛れる。「Trait」: 使わないと決定済み |
+| 2 | 置き場所 | `fields` に足す。`expression` / `row_expression` / `aggregate` のどれか 1 つを書く | 新しい節 `computed_columns`: 付け先の指定と集約元の指定で `dataset` が 2 つになる。名前の重複も 2 か所を調べる |
+| 3 | 集約する行 | 元データセットを 1 つ宣言する。付け先へ一側ホップだけで辿れることを求める | 経路を列挙する: 経路は関係から 1 本に決まるので不要。元を宣言せず式から推定する: `COUNT(*)` で決まらない |
+| 4 | 計算列の参照 | 許す。閉路は検査で落とす | 禁止: `HAS_DVD` や「DVD を含む注文の件数」が書けない |
+| 5 | メトリックとの関係 | 別の仕組みのまま残す | 集計の計算列がメトリック名を参照する: 式を 1 回で書けるが、計算列のためだけのメトリックが `having` の候補に増える。1 つに統合する: 仕様の書き直しが大きい |
+| 6 | 行レベルの式 | 問い合わせ・集約・ウィンドウ関数を含まない SQL の式を許す。JSON の取り出しは保証しない | 使える関数を列挙する: 一覧の保守が要る。`expression` を式に広げる: 空白などを含む物理列名の扱いが変わる |
+| 7 | 元の行が無いとき | メトリックと同じ。`default_value` があればその値、無ければ NULL | COUNT だけ自動で 0: メトリックと規則が分かれる |
+| 8 | 仕様に入れるか | 入れる。`docs/spec/`、`test-cases.md`、golden まで（実装は別） | 入れない: 下の 3 例は今もエスケープハッチで書けるが、セグメント仕様に物理テーブル名と SQL を毎回書く |
+
+## 宣言の例
+
+`docs/guide/authoring.md` の通販モデルに足す部分です。`CATEGORY` は `dim_products` の列です。
+
+```yaml
+datasets:
+  - id: fact_orders
+    fields:
+      - name: DVD_LINES               # 集計の計算列: 注文ごとの DVD の明細行数
+        datatype: Integer
+        default_value: 0
+        aggregate:
+          dataset: fact_order_lines
+          expression: COUNT(fact_order_lines.LINE_ID)
+          where: dim_products.CATEGORY = 'DVD'
+      - name: DELIVERED_SHIPMENTS     # 注文ごとの配送済みの配送回数
+        datatype: Integer
+        default_value: 0
+        aggregate:
+          dataset: fact_shipments
+          expression: COUNT(fact_shipments.SHIPMENT_ID)
+          where: fact_shipments.STATUS = 'delivered'
+      - name: ITEM_QTY                # 注文ごとの点数
+        datatype: Integer
+        default_value: 0
+        aggregate:
+          dataset: fact_order_lines
+          expression: SUM(fact_order_lines.QTY)
+      - name: HAS_DVD                 # 行レベルの計算列が、集計の計算列を参照する
+        datatype: Boolean
+        row_expression: fact_orders.DVD_LINES >= 1
+
+  - id: dim_members
+    fields:
+      - name: DVD_ORDER_COUNT         # 集計の計算列が、子の計算列を参照する
+        datatype: Integer
+        default_value: 0
+        aggregate:
+          dataset: fact_orders
+          expression: COUNT(fact_orders.ORDER_ID)
+          where: fact_orders.HAS_DVD = TRUE
+      - name: MEMBER_SUFFIX           # 末尾 1 文字
+        datatype: String
+        row_expression: RIGHT(dim_members.MEMBER_ID, 1)
+```
+
+## C1、C2、二段集約
+
+C1 は「配送済みの注文の DVD 明細が合計 3 点以上の会員」です。
+
+```yaml
+kind: aggregate_subsegment
+dataset: fact_order_lines
+where:
+  kind: and
+  nodes:
+    - {kind: predicate, field: "dim_products.CATEGORY", op: eq, value: DVD}
+    - {kind: predicate, field: "fact_orders.DELIVERED_SHIPMENTS", op: gte, value: 1}
+having: {kind: metric, name: item_count, op: gte, value: 3}
+```
+
+C2 は「配送済みで DVD を含む注文の、全明細が合計 3 点以上の会員」です。C1 と違うのは `where` の 1 つ目だけです。
+
+```yaml
+# C1
+- {kind: predicate, field: "dim_products.CATEGORY", op: eq, value: DVD}
+```
+
+```yaml
+# C2
+- {kind: predicate, field: "fact_orders.DVD_LINES", op: gte, value: 1}
+```
+
+二段集約は「3 点以上入っている注文を 5 件以上した会員」です。
+
+```yaml
+kind: aggregate_subsegment
+dataset: fact_orders
+where: {kind: predicate, field: ITEM_QTY, op: gte, value: 3}
+having: {kind: metric, name: order_count, op: gte, value: 5}
+```
+
+## 生成する SQL の形
+
+計算列は、付け先の `ORDER_ID` などで集約したサブクエリを `LEFT JOIN` します。C1 の形は次のとおりです。別名は説明用です。
+
+```sql
+SELECT p.MEMBER_ID
+FROM warehouse.dim_members p
+LEFT JOIN (
+  SELECT o.MEMBER_ID AS k, SUM(l.QTY) AS m
+  FROM warehouse.fact_order_lines l
+  LEFT JOIN warehouse.fact_orders o ON l.ORDER_ID = o.ORDER_ID
+  LEFT JOIN warehouse.dim_products pr ON l.PRODUCT_ID = pr.PRODUCT_ID
+  LEFT JOIN (                                   -- DELIVERED_SHIPMENTS
+    SELECT s.ORDER_ID AS k, COUNT(s.SHIPMENT_ID) AS v
+    FROM warehouse.fact_shipments s
+    WHERE s.STATUS = 'delivered'
+    GROUP BY s.ORDER_ID
+  ) c ON o.ORDER_ID = c.k
+  WHERE pr.CATEGORY = 'DVD' AND COALESCE(c.v, 0) >= 1
+  GROUP BY o.MEMBER_ID
+) a ON p.MEMBER_ID = a.k
+WHERE COALESCE(a.m, 0) >= 3
+```
+
+多側ホップの先の計算列（会員から `fact_orders.ITEM_QTY` など）は、この `LEFT JOIN` を `EXISTS` の中に置きます。
+
+## 仕様にするときの規則
+
+### 集計の計算列
+
+- `aggregate.dataset` は付け先と別のデータセットにする。付け先へは一側ホップだけで辿る。
+- 検査 8 により、2 つのデータセットの経路は 1 本に決まる。
+- 経路の最後の関係は、`on` がすべて `eq` のものに限る。期間の条件があると `GROUP BY` で集約できないためです。
+- `expression` と `where` の列の規則は、メトリック式と同じです。元データセットと、そこから一側ホップで届く列だけを使います。
+- `where` は SQL の条件式の文字列です。問い合わせと集約関数は書けません。
+- セグメント仕様の `where` は、計算列の集約対象を絞りません。「過去 90 日の件数」は、期間を含めた別の計算列にします。期間には `CURRENT_DATE` を使えます。
+
+### 参照
+
+- 計算列は、述語とメトリック式から通常の field と同じ `<データセット id>.<field 名>` で参照します。
+- `population_key` と関係の `on` には使えません。
+- 計算列どうしの参照が閉路になる宣言は、検査で落とします。
+- エスケープハッチの `{{ }}` タグでは参照できます。サブクエリ内に直接書いた物理列名では参照できません。
+
+### 行レベルの式と JSON
+
+- 式が使える列は、自分のデータセットと一側ホップで届くデータセットの列です。
+- 式の意味と型は検査しません。`RIGHT` を数値の列に使う誤りは、実行時まで分かりません。
+- JSON の取り出しは dialect が決まるまで保証しません。現在の dialect は ANSI だけです。
+- sqlglot は `JSON_VALUE(PROFILE, '$.plan')` をそのまま出力します。
+- `PROFILE ->> '$.plan'` は `JSON_EXTRACT_SCALAR(...)` に書き換わります。
+- `PROFILE:plan` はエラーにならず、別名の指定として読まれます。
+
+### 0 件のとき
+
+`default_value` は、参照する場所すべてで適用します。付け先の行が無い場合も同じ値です。
+
+| `DVD_LINES eq 0` を DVD の無い注文に当てる | 結果 |
+| --- | --- |
+| `default_value: 0` あり | 選ばれる |
+| `default_value` なし（NULL） | 選ばれない。`not (DVD_LINES gte 1)` でも選ばれない |
+
+行レベルの計算列には `default_value` を置きません。必要なら式に `COALESCE` を書きます。
+
+## Apache Ossie との差
+
+Ossie の field の式は、集約を含まないスカラー式です。他の field や他のデータセットは参照できません。出典は `apache/ossie` の main にある `core-spec/spec.md`（2026-12-28 取得）です。
+
+このため `aggregate` と `row_expression` は pickset の拡張になります。集計の計算列は `expression` を持たないので、Ossie の field の形にも合いません。Ossie との互換を優先するなら、#2 は新しい節 `computed_columns` が候補です。
+
+## 確認したこと
+
+- 上の形の SQL を手で書き、DuckDB で 300 通りの乱数データに実行しました。
+  - C1 と C2 は、`EXISTS` を使う直接の SQL と同じ会員を返しました。
+  - 二段集約は、ガイドのエスケープハッチから生成した SQL と同じ会員を返しました。
+  - `DVD_ORDER_COUNT >= 2`、会員から `ITEM_QTY >= 3`、末尾 1 文字も、直接の SQL と一致しました。
+  - C1 と C2 の結果は 204 通りで異なりました。
+- C1、C2、二段集約のセグメント YAML は、計算列を仮の通常列にすると現行の compile を通りました。経路と起点の検査には掛かりません。
+- 現行の読み込みでは、`expression` に式を書くと compile が通り、式全体が列名として引用されます（`"p"."RIGHT(MEMBER_ID, 1)"`）。仕様の「単純な列参照のみ」はコードで検査していません。
+- 現行の読み込みでは、`expression` の無い field はエラーになります。新しい節 `computed_columns` は読み捨てられます。
+
+## 未確認
+
+- 提案の宣言から SQL を生成する実装はありません。サブクエリの別名の規則も決めていません。
+- 期間結合のあるモデルは試していません。
+- 集計の計算列は元テーブル全体を集約します。大きなデータでの性能は測っていません。
+- DuckDB 以外の製品では実行していません。`JSON_VALUE` は実行していません。
+- Ossie の main 以外の版と、Hightouch の動作は確かめていません。
+
+## 承認後の作業
+
+受け入れ条件 #9（`CONTEXT.md` の用語と `authoring.md` の書き直し）は未着手です。採用する場合は、`semantic-model.md` の「表現しないもの」と `modeling.md` の「view で作る」という記述も直します。
+
+## 変更点と実行した検査
+
+変更したのはこのチケットファイルだけです。2026-12-28 に task/60-computed-columns で次を実行し、すべて成功しました。pytest は 482 件成功です。ほかは ruff check、lint-imports、ty check、backlog doctor です。
+
+## 申し送り
+
+発注者の判断は Q1〜Q4 で待っています。仕様の「単純な列参照のみ」をコードが検査していない件は、チケットを起票していません。
+<!-- SECTION:FINAL_SUMMARY:END -->
+
+## Questions & answers
+
+<!-- SECTION:QUESTIONS:BEGIN -->
+### Q1
+
+Asked 2026-12-28T07:20:37Z by @職人-60
+
+> **計算列を仕様に入れますか（#8）。** 決定案は Final Summary にあります。
+> - A: 入れる。`docs/spec/`、`test-cases.md`、golden まで（実装は別）
+> - B: 入れない。C1、C2、二段集約はエスケープハッチで書き続ける
+>
+> 推奨は A です。セグメント仕様に物理テーブル名と SQL を書かずに済みます。
+
+### Q2
+
+Asked 2026-12-28T07:20:38Z by @職人-60
+
+> **宣言の置き場所はどちらにしますか（#2）。** Ossie の field は集約と他 field の参照ができません。どちらを選んでも pickset の拡張になります。
+> - A: `fields` に `row_expression` / `aggregate` を足す。参照と名前の検査をそのまま使える。集計の計算列は Ossie の field の形に合わない
+> - B: 新しい節 `computed_columns` を置く。`fields` は Ossie の形のまま。付け先と集約元の指定が要る
+>
+> 推奨は A です。
+
+### Q3
+
+Asked 2026-12-28T07:20:38Z by @職人-60
+
+> **行レベルの式をどこまで許しますか（#6）。**
+> - A: 問い合わせ・集約・ウィンドウ関数を含まない SQL の式を許す。JSON の取り出しは dialect が決まるまで保証しない
+> - B: 許す関数を列挙する（`RIGHT` など）
+> - C: A に加えて、JSON の取り出しを `JSON_VALUE` で保証する（実行は未確認）
+>
+> 推奨は A です。
+
+### Q4
+
+Asked 2026-12-28T07:20:39Z by @職人-60
+
+> **残りの論点を次の案で承認しますか。**
+> - #1 用語は「計算列」。種類は「集計の計算列」「行レベルの計算列」
+> - #3 元データセットを 1 つ宣言し、付け先へ一側ホップだけで辿る。最後の関係の `on` は `eq` に限る
+> - #4 計算列の参照を許し、閉路は検査で落とす
+> - #5 メトリックとは別の仕組みにする（別案: 計算列がメトリック名を参照する）
+> - #7 `default_value` があればその値、無ければ NULL
+>
+> 推奨は、すべてこの案での承認です。
+<!-- SECTION:QUESTIONS:END -->
