@@ -1,15 +1,15 @@
 ---
 id: TASK-70
 title: Done件数を数えるhookとルール棚卸しを取り込むか決める
-status: In Progress
+status: 受入待ち
 assignee:
   - '@職人-70'
 created_date: '2026-12-28T03:36:23Z'
-updated_date: '2026-12-28T07:16:33Z'
+updated_date: '2026-12-28T07:22:31Z'
 field_updated_at:
-  status: '2026-12-28T07:13:09.529Z'
+  status: '2026-12-28T07:22:31.031Z'
   assignee: '2026-12-28T07:13:09.530Z'
-  content: '2026-12-28T07:16:33.580Z'
+  content: '2026-12-28T07:22:30.493Z'
 labels: []
 dependencies: []
 modified_files:
@@ -33,6 +33,11 @@ workflow_history:
     status: In Progress
   - at: '2026-12-28T07:16:33Z'
     checked: {dod: [2, 3, 4, 5]}
+  - at: '2026-12-28T07:22:30Z'
+    checked: {dod: [6]}
+  - at: '2026-12-28T07:22:31Z'
+    from: In Progress
+    status: 受入待ち
 ---
 
 ## Description
@@ -55,14 +60,14 @@ trial/backlog-md の worktree に未コミットで残っている。対象は .
 - [x] #3 決定を伴う場合は、決定と理由を Final Summary か backlog decision に記録した（チケット本文の「Resolution」は Final Summary に書く）
 - [x] #4 Final Summary に、変更点、理由、実行した確認と結果、申し送りを書いた
 - [x] #5 未回答の質問が無い
-- [ ] #6 残った問題を新しいチケットにした
+- [x] #6 残った問題を新しいチケットにした
 - [ ] #7 工場長が受入試験のケースを消化し、受入OKにした
 <!-- DOD:END -->
 
 ## Implementation Notes
 
 <!-- SECTION:NOTES:BEGIN -->
-ネクストアクション: 班長が割り当てた職人が作業する。
+ネクストアクション: 工場長が受入試験のケースを消化する。
 
 受入試験ケース
 1. 作業ブランチで python3 backlog/hooks/count-done.py を2回実行する。期待: 2回ともエラーが無く、counted.tsv に同じ番号が重複しない。
@@ -70,6 +75,8 @@ trial/backlog-md の worktree に未コミットで残っている。対象は .
 3. Done 以外のステータスに変える。期待: counted.tsv は変わらない。
 4. 使い捨てのコピーで counted を10件にする。期待: notices.md に「ルール棚卸し 第1回」が1回だけ書かれる。
 5. マージ後に main で Done にする。期待: その番号が数えられる。
+
+Modified files: .claude/settings.json, backlog/config.yml, backlog/hooks/count-done.py, backlog/rule-review/counted.tsv, groma/systems/pickset/containers/pickset-count-done/container.md, groma/systems/pickset/containers/pickset-count-done/components/count-done.md
 <!-- SECTION:NOTES:END -->
 
 ## Comments
