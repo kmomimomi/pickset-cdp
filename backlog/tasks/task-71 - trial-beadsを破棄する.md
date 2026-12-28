@@ -5,11 +5,11 @@ status: 受入待ち
 assignee:
   - '@職人-71'
 created_date: '2026-12-28T03:36:24Z'
-updated_date: '2026-12-28T07:35:14Z'
+updated_date: '2026-12-28T07:41:28Z'
 field_updated_at:
   status: '2026-12-28T07:22:35.266Z'
   assignee: '2026-12-28T07:13:10.403Z'
-  content: '2026-12-28T07:35:14.829Z'
+  content: '2026-12-28T07:41:28.417Z'
 labels: []
 dependencies: []
 ordinal: 71000
@@ -31,6 +31,8 @@ workflow_history:
   - at: '2026-12-28T07:22:35Z'
     from: In Progress
     status: 受入待ち
+  - at: '2026-12-28T07:41:28Z'
+    checked: {dod: [7]}
 ---
 
 ## Description
@@ -53,7 +55,7 @@ Backlog.md を main に採用した今の状態で進むと発注者が決めた
 - [x] #4 Final Summary に、変更点、理由、実行した確認と結果、申し送りを書いた
 - [x] #5 未回答の質問が無い
 - [x] #6 残った問題を新しいチケットにした
-- [ ] #7 工場長が受入試験のケースを消化し、受入OKにした
+- [x] #7 工場長が受入試験のケースを消化し、受入OKにした
 <!-- DOD:END -->
 
 ## Implementation Notes
@@ -118,6 +120,15 @@ Definition of Done
 差分: このチケットだけ。ほかにローカルのタグ追加と、ブランチと worktree の削除。
 ゲート: 作業ブランチに main (41ab6eb) を取り込んだ使い捨てのコピーで実施した。pytest 482件成功、ruff check、lint-imports (9 kept)、ty check、backlog doctor も成功。
 CI: 7f897cf は success。このコメントより後のコミットは別に報告する。
+
+---
+
+author: @班長
+created: 2026-12-28T07:41:27Z
+
+---
+
+工場長の受入判定 (2026-12-28): 受入OK。全3ケース合格。
 
 ---
 <!-- COMMENTS:END -->
