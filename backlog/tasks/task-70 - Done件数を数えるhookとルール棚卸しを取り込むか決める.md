@@ -5,13 +5,20 @@ status: In Progress
 assignee:
   - '@職人-70'
 created_date: '2026-12-28T03:36:23Z'
-updated_date: '2026-12-28T07:13:30Z'
+updated_date: '2026-12-28T07:16:33Z'
 field_updated_at:
   status: '2026-12-28T07:13:09.529Z'
   assignee: '2026-12-28T07:13:09.530Z'
-  content: '2026-12-28T07:13:30.145Z'
+  content: '2026-12-28T07:16:33.580Z'
 labels: []
 dependencies: []
+modified_files:
+  - .claude/settings.json
+  - backlog/config.yml
+  - backlog/hooks/count-done.py
+  - backlog/rule-review/counted.tsv
+  - groma/systems/pickset/containers/pickset-count-done/container.md
+  - groma/systems/pickset/containers/pickset-count-done/components/count-done.md
 ordinal: 70000
 workflow_history:
   - at: '2026-12-28T03:36:24Z'
@@ -24,6 +31,8 @@ workflow_history:
   - at: '2026-12-28T07:13:09Z'
     from: 対応待ち
     status: In Progress
+  - at: '2026-12-28T07:16:33Z'
+    checked: {dod: [2, 3, 4, 5]}
 ---
 
 ## Description
@@ -42,10 +51,10 @@ trial/backlog-md の worktree に未コミットで残っている。対象は .
 ## Definition of Done
 <!-- DOD:BEGIN -->
 - [ ] #1 受け入れ条件をすべて確認した
-- [ ] #2 uv run pytest、uv run ruff check、uv run lint-imports、uv run ty check、backlog doctor が成功する
-- [ ] #3 決定を伴う場合は、決定と理由を Final Summary か backlog decision に記録した（チケット本文の「Resolution」は Final Summary に書く）
-- [ ] #4 Final Summary に、変更点、理由、実行した確認と結果、申し送りを書いた
-- [ ] #5 未回答の質問が無い
+- [x] #2 uv run pytest、uv run ruff check、uv run lint-imports、uv run ty check、backlog doctor が成功する
+- [x] #3 決定を伴う場合は、決定と理由を Final Summary か backlog decision に記録した（チケット本文の「Resolution」は Final Summary に書く）
+- [x] #4 Final Summary に、変更点、理由、実行した確認と結果、申し送りを書いた
+- [x] #5 未回答の質問が無い
 - [ ] #6 残った問題を新しいチケットにした
 - [ ] #7 工場長が受入試験のケースを消化し、受入OKにした
 <!-- DOD:END -->
@@ -54,6 +63,13 @@ trial/backlog-md の worktree に未コミットで残っている。対象は .
 
 <!-- SECTION:NOTES:BEGIN -->
 ネクストアクション: 班長が割り当てた職人が作業する。
+
+受入試験ケース
+1. 作業ブランチで python3 backlog/hooks/count-done.py を2回実行する。期待: 2回ともエラーが無く、counted.tsv に同じ番号が重複しない。
+2. 使い捨てのコピーで1件を Done にする。期待: counted.tsv にその番号が counted として1行増える。
+3. Done 以外のステータスに変える。期待: counted.tsv は変わらない。
+4. 使い捨てのコピーで counted を10件にする。期待: notices.md に「ルール棚卸し 第1回」が1回だけ書かれる。
+5. マージ後に main で Done にする。期待: その番号が数えられる。
 <!-- SECTION:NOTES:END -->
 
 ## Comments
@@ -77,3 +93,33 @@ created: 2026-12-28T07:12:58Z
 
 ---
 <!-- COMMENTS:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+取り込みの準備ができ、受入試験ケース1〜4は期待どおりでした。main へのマージとケース5は未実施です。
+
+変更点
+- backlog/hooks/count-done.py: Done のチケットを数え、10件ごとに notices.md へ「ルール棚卸し」を書く
+- backlog/config.yml の onStatusChange と .claude/settings.json の Stop hook から呼ぶ
+- backlog/rule-review/counted.tsv: 件数の記録
+- groma に count-done を追加した
+
+理由と決定
+- 発注者が 2026-12-28 のコメントで取り込みを決めた
+
+確認と結果
+- 試験は ~/factory/tmp-70 のコピーで実施し、終了後に削除した
+- ケース1: 2回ともエラーと重複が無い
+- ケース2: onStatusChange で counted が1行増えた
+- ケース3: In Progress、受入待ち、対応待ち、To Do への変更で counted.tsv は変わらない
+- ケース4: 10件目で「ルール棚卸し 第1回」が書かれた。追加の Done と Stop hook の実行後も見出しは1回
+- uv run pytest は482件成功。ruff check、lint-imports、ty check、backlog doctor も成功
+- 本物の counted.tsv は試験の前後で同じ。baseline 以後の行は TASK-65、67、72 の3件で、どれも main で Done
+
+申し送り（新しいチケットは未起票）
+- onStatusChange で実行したとき、「ルール棚卸しの時期です」は CLI の出力に出なかった。気づくには notices.md を見る必要がある
+- counted.tsv は各 worktree で書き換わる。並行するブランチのマージで競合する可能性がある
+- 競合マーカーや空行が残ると、スクリプトはエラーになる（コードを読んで判断。未試験）
+- Done にした後や Stop hook の後は、counted.tsv の未コミット変更が残ることがある
+<!-- SECTION:FINAL_SUMMARY:END -->
