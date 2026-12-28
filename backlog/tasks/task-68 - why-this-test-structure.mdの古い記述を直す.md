@@ -1,15 +1,15 @@
 ---
 id: TASK-68
 title: why-this-test-structure.mdの古い記述を直す
-status: In Progress
+status: 受入待ち
 assignee:
   - '@職人-68'
 created_date: '2026-12-28T03:36:22Z'
-updated_date: '2026-12-28T07:18:28Z'
+updated_date: '2026-12-28T07:22:26Z'
 field_updated_at:
-  status: '2026-12-28T07:13:08.723Z'
+  status: '2026-12-28T07:22:26.863Z'
   assignee: '2026-12-28T07:13:08.723Z'
-  content: '2026-12-28T07:18:28.306Z'
+  content: '2026-12-28T07:22:26.316Z'
 labels: []
 dependencies: []
 modified_files:
@@ -26,6 +26,11 @@ workflow_history:
     status: In Progress
   - at: '2026-12-28T07:18:28Z'
     checked: {ac: [1, 2, 3, 4], dod: [1, 2, 3, 4, 5]}
+  - at: '2026-12-28T07:22:26Z'
+    checked: {dod: [6]}
+  - at: '2026-12-28T07:22:26Z'
+    from: In Progress
+    status: 受入待ち
 ---
 
 ## Description
@@ -49,7 +54,7 @@ workflow_history:
 - [x] #3 決定を伴う場合は、決定と理由を Final Summary か backlog decision に記録した（チケット本文の「Resolution」は Final Summary に書く）
 - [x] #4 Final Summary に、変更点、理由、実行した確認と結果、申し送りを書いた
 - [x] #5 未回答の質問が無い
-- [ ] #6 残った問題を新しいチケットにした
+- [x] #6 残った問題を新しいチケットにした
 - [ ] #7 工場長が受入試験のケースを消化し、受入OKにした
 <!-- DOD:END -->
 
@@ -65,12 +70,14 @@ workflow_history:
 ## Implementation Notes
 
 <!-- SECTION:NOTES:BEGIN -->
-ネクストアクション: 班長が割り当てた職人が作業する。
+ネクストアクション: 工場長が受入試験のケースを消化する。
 
 受入試験ケース
 1. .github/workflows と why-this-test-structure.md の CI の記述を比べる。期待: 一致する。
 2. tests/ の構成と件数を記述と比べる。期待: 一致し、test-structure.md と矛盾しない。
 3. Final Summary を読む。期待: 直した箇所と根拠の一覧と、「現状と一致している」の説明がある。
+
+Modified files: docs/architecture/why-this-test-structure.md
 <!-- SECTION:NOTES:END -->
 
 ## Comments
