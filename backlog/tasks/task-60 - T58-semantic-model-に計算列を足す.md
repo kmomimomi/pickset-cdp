@@ -1,16 +1,16 @@
 ---
 id: TASK-60
 title: T58 semantic model に計算列を足す
-status: In Progress
+status: 対応待ち
 assignee:
   - '@職人-60'
 created_date: '2026-12-26T18:16:51Z'
-updated_date: '2026-12-28T07:21:17Z'
+updated_date: '2026-12-28T07:22:22Z'
 field_updated_at:
-  status: '2026-12-28T07:13:07.868Z'
+  status: '2026-12-28T07:22:22.617Z'
   assignee: '2026-12-28T07:13:07.868Z'
   labels: '2026-12-26T18:39:12.119Z'
-  content: '2026-12-28T07:21:17.497Z'
+  content: '2026-12-28T07:22:22.036Z'
 labels:
   - wayfinder:grilling
 milestone: m-1
@@ -31,6 +31,9 @@ workflow_history:
     status: In Progress
   - at: '2026-12-28T07:21:17Z'
     checked: {dod: [2, 4]}
+  - at: '2026-12-28T07:22:22Z'
+    from: In Progress
+    status: 対応待ち
 ---
 
 ## Description
@@ -213,7 +216,7 @@ T28 のセッションで、ユーザーが決めた。T28 の Resolution の「
 ## Implementation Notes
 
 <!-- SECTION:NOTES:BEGIN -->
-ネクストアクション: 班長が割り当てた職人が作業する。
+ネクストアクション: 発注者が Qネクストアクション: 班長が割り当てた職人が作業する。A の Q1〜Q4 に回答する。
 
 受入試験ケース
 1. Final Summary を読む。期待: 受け入れ条件 #1〜#8 のそれぞれに、決定案、選ばなかった案、理由がある。
