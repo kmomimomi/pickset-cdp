@@ -1,15 +1,15 @@
 ---
 id: TASK-71
 title: trial/beadsを破棄する
-status: 受入待ち
+status: Done
 assignee:
   - '@職人-71'
 created_date: '2026-12-28T03:36:24Z'
-updated_date: '2026-12-28T07:45:50Z'
+updated_date: '2026-12-28T07:46:20Z'
 field_updated_at:
-  status: '2026-12-28T07:22:35.266Z'
+  status: '2026-12-28T07:45:57.512Z'
   assignee: '2026-12-28T07:13:10.403Z'
-  content: '2026-12-28T07:45:50.970Z'
+  content: '2026-12-28T07:46:20.181Z'
 labels: []
 dependencies: []
 ordinal: 71000
@@ -33,6 +33,9 @@ workflow_history:
     status: 受入待ち
   - at: '2026-12-28T07:41:28Z'
     checked: {dod: [7]}
+  - at: '2026-12-28T07:45:57Z'
+    from: 受入待ち
+    status: Done
 ---
 
 ## Description
@@ -61,7 +64,7 @@ Backlog.md を main に採用した今の状態で進むと発注者が決めた
 ## Implementation Notes
 
 <!-- SECTION:NOTES:BEGIN -->
-ネクストアクション: 工場長が受入試験のケースを消化する。
+ネクストアクション: なし。
 
 受入試験ケース
 1. git tag -l archive/trial-beads を実行する。期待: タグがある。

@@ -1,15 +1,15 @@
 ---
 id: TASK-68
 title: why-this-test-structure.mdの古い記述を直す
-status: 受入待ち
+status: Done
 assignee:
   - '@職人-68'
 created_date: '2026-12-28T03:36:22Z'
-updated_date: '2026-12-28T07:45:50Z'
+updated_date: '2026-12-28T07:46:19Z'
 field_updated_at:
-  status: '2026-12-28T07:22:26.863Z'
+  status: '2026-12-28T07:45:56.922Z'
   assignee: '2026-12-28T07:13:08.723Z'
-  content: '2026-12-28T07:45:50.403Z'
+  content: '2026-12-28T07:46:19.653Z'
 labels: []
 dependencies: []
 modified_files:
@@ -33,6 +33,9 @@ workflow_history:
     status: 受入待ち
   - at: '2026-12-28T07:41:26Z'
     checked: {dod: [7]}
+  - at: '2026-12-28T07:45:56Z'
+    from: 受入待ち
+    status: Done
 ---
 
 ## Description
@@ -72,7 +75,7 @@ workflow_history:
 ## Implementation Notes
 
 <!-- SECTION:NOTES:BEGIN -->
-ネクストアクション: 工場長が受入試験のケースを消化する。
+ネクストアクション: なし。
 
 受入試験ケース
 1. .github/workflows と why-this-test-structure.md の CI の記述を比べる。期待: 一致する。
