@@ -190,6 +190,12 @@ def compile_request(body: dict[str, Any]) -> dict[str, Any]:
     return {"ok": True, "sql": sql, "yaml": dump_yaml(segment), "segment": _jsonable(segment)}
 
 
+def _fetch_count(cursor: duckdb.DuckDBPyConnection, sql: str) -> int:
+    row = cursor.execute(sql).fetchone()
+    assert row is not None  # 集約だけの COUNT(*) は必ず 1 行を返す
+    return row[0]
+
+
 def count_request(body: dict[str, Any]) -> dict[str, Any]:
     compiled = compile_request(body)
     if not compiled["ok"]:
@@ -197,8 +203,8 @@ def count_request(body: dict[str, Any]) -> dict[str, Any]:
     try:
         cursor = _cursor()
         population = _population_dataset(compiled["segment"])
-        compiled["count"] = cursor.execute(f"SELECT COUNT(*) FROM ({compiled['sql']}) AS seg").fetchone()[0]
-        compiled["total"] = cursor.execute(f"SELECT COUNT(*) FROM {population['source']}").fetchone()[0]
+        compiled["count"] = _fetch_count(cursor, f"SELECT COUNT(*) FROM ({compiled['sql']}) AS seg")
+        compiled["total"] = _fetch_count(cursor, f"SELECT COUNT(*) FROM {population['source']}")
     except Exception as error:  # noqa: BLE001
         return {"ok": False, "error": _error_payload(error), "sql": compiled["sql"]}
     return compiled
