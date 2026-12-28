@@ -4,6 +4,9 @@ title: テストの文書に残る古い記述を直す
 status: 対応待ち
 assignee: []
 created_date: '2026-12-28T07:22:00Z'
+updated_date: '2026-12-28T07:45:49Z'
+field_updated_at:
+  content: '2026-12-28T07:45:49.232Z'
 labels: []
 dependencies: []
 ordinal: 73000
@@ -40,3 +43,16 @@ TASK-68 の作業で見つかった。test-structure.md は、形の崩れた se
 <!-- SECTION:NOTES:BEGIN -->
 ネクストアクション: 発注者が受け入れ条件の下書きを確認して承認する。
 <!-- SECTION:NOTES:END -->
+
+## Comments
+
+<!-- COMMENTS:BEGIN -->
+author: @班長
+created: 2026-12-28T07:45:49Z
+
+---
+
+TASK-68 の残課題の追記: test-cases.md の「5. 空けたままにするセル」の2行が古い。本文に無かったため、ここに記録する。
+
+---
+<!-- COMMENTS:END -->

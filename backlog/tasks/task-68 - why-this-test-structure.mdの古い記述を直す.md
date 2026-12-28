@@ -5,11 +5,11 @@ status: 受入待ち
 assignee:
   - '@職人-68'
 created_date: '2026-12-28T03:36:22Z'
-updated_date: '2026-12-28T07:41:26Z'
+updated_date: '2026-12-28T07:45:50Z'
 field_updated_at:
   status: '2026-12-28T07:22:26.863Z'
   assignee: '2026-12-28T07:13:08.723Z'
-  content: '2026-12-28T07:41:26.585Z'
+  content: '2026-12-28T07:45:50.403Z'
 labels: []
 dependencies: []
 modified_files:
@@ -197,10 +197,13 @@ why-this-test-structure.md の古い記述を直した。直したのはこの�
 uv run pytest(482 passed)、uv run ruff check、uv run lint-imports(9 kept)、uv run ty check、backlog doctor がすべて成功。
 このセッションは作業場所へ cd できないので、uv --directory、git -C、BACKLOG_CWD で対象を指定した。
 
-## 申し送り(未チケット。起票は main で行う)
-1. test-structure.md の「確かめていないこと」が古い(形の崩れた semantic model、UPDATE/DELETE)。検査を1〜13とする記述と「CASES にだけある」の一覧にも漏れがある(検査14、N9hvr、N31op、N32*)。
-2. test-cases.md に N9hv、N9hvr、semantic model の N31op と N32* が無い。「5. 空けたままにするセル」の2行が古い。
-3. 検査14を docs/spec/semantic-model.md に載せるかは発注者の判断が要る。
-4. 集約関数を含む DELETE 文のメトリック式が検査12を通る。
-5. 依存の向きと網羅の測り方を見直すかは未判断。
+## 申し送り(起票済み)
+1. test-structure.md の「確かめていないこと」が古い(形の崩れた semantic model、UPDATE/DELETE)。検査を1〜13とする記述と「CASES にだけある」の一覧にも漏れがある(検査14、N9hvr、N31op、N32*)。→ TASK-73
+2. test-cases.md に N9hv、N9hvr、semantic model の N31op と N32* が無い。「5. 空けたままにするセル」の2行が古い。→ TASK-73 (2行の件はコメント)
+3. 検査14を docs/spec/semantic-model.md に載せるかは発注者の判断が要る。→ TASK-74
+4. 集約関数を含む DELETE 文のメトリック式が検査12を通る。→ TASK-74
+5. 依存の向きと網羅の測り方を見直すかは未判断。→ TASK-73
+
+## 受入とマージ
+工場長が 2026-12-28 に受入OKとした。受入試験ケース2と受け入れ条件 #3 の test-structure.md との矛盾は、TASK-73 に残す。main へのマージは 2b9f72a、CI は success。
 <!-- SECTION:FINAL_SUMMARY:END -->

@@ -5,11 +5,11 @@ status: 受入待ち
 assignee:
   - '@職人-71'
 created_date: '2026-12-28T03:36:24Z'
-updated_date: '2026-12-28T07:41:28Z'
+updated_date: '2026-12-28T07:45:50Z'
 field_updated_at:
   status: '2026-12-28T07:22:35.266Z'
   assignee: '2026-12-28T07:13:10.403Z'
-  content: '2026-12-28T07:41:28.417Z'
+  content: '2026-12-28T07:45:50.970Z'
 labels: []
 dependencies: []
 ordinal: 71000
@@ -152,9 +152,12 @@ git worktree add -b trial/beads ../pickset-beads archive/trial-beads
 - pytest 482件成功。ruff check、lint-imports、ty check、backlog doctor も成功した。
 
 申し送り
-- タグはローカルだけにある。push していない。
+- タグはローカルだけにある。push していない。→ TASK-79
 - 共有の git 設定に core.hooksPath (pickset-cdp/.beads/hooks) と beads.role が残っている。そのため、どの worktree でもコミットなどで bd のフックが動く。
 - pickset-cdp/.beads は指示どおり変えていない。beads のチケットデータはタグに含まれない。
 - この作業のコミットと worktree の削除は core.hooksPath=/dev/null で実行し、bd のフックを止めた。
-- 残ったフック設定と .beads の扱いは、まだチケットにしていない。起票は main で行うため、班長に依頼する。
+- 残ったフック設定と .beads の扱いは TASK-75 に起票した。
+
+受入とマージ
+工場長が 2026-12-28 に受入OKとした(全3ケース合格)。main へのマージは b204d9a、CI は success。
 <!-- SECTION:FINAL_SUMMARY:END -->
