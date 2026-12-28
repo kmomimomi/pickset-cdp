@@ -34,6 +34,10 @@ This map covers the project's parts, files, connections, and flows. It can be in
 - Change `groma/` only with the `groma` CLI (see `groma agent-instructions`).
 <!-- groma:end -->
 
+## 工場の運用ルール
+
+班長と職人は、作業を始めるときに `.claude/skills/factory-backlog/SKILL.md` を読んでください。
+
 ## 版管理
 
 ブランチ、マージ、push の前に `docs/development/version-control.md` を読んでください。

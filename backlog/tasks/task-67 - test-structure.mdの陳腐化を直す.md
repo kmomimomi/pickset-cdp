@@ -4,10 +4,10 @@ title: test-structure.mdの陳腐化を直す
 status: Done
 assignee: []
 created_date: '2026-12-27T12:38:57Z'
-updated_date: '2026-12-28T03:33:39Z'
+updated_date: '2026-12-28T06:12:32Z'
 field_updated_at:
   status: '2026-12-28T03:33:39.336Z'
-  content: '2026-12-28T03:33:39.336Z'
+  content: '2026-12-28T06:12:32.038Z'
 labels: []
 dependencies: []
 ordinal: 67000
@@ -45,13 +45,13 @@ docs/architecture/test-structure.md が「CIは無い」「テスト257件」「
 
 <!-- SECTION:NOTES:BEGIN -->
 ### 対応
-test-structure.md をこのブランチの現状に合わせました。テストは457件で、CI の設定はありません。`ty check src` は0件、範囲を指定しない `ty check` は4件です。
+test-structure.md を `0af2ad1` の取り込み後の状態に合わせました。テストは482件で、CI があります。`ty check` は0件です。
 
 ### 発注者への申し送り事項
-チケットの「CIあり、481件、ty 0件」は、未マージのコミット `0af2ad1` を含む状態です。このブランチには当てはまりません。`why-this-test-structure.md` にも古い記述がありますが、対象外のため直していません。
+`why-this-test-structure.md` の古い記述は対象外のため直していません。TASK-68 で扱います。
 
 ### ネクストアクション
-`0af2ad1` を取り込むかを発注者が判断する。取り込んだら test-structure.md を更新し、Done にする。
+なし。`0af2ad1` は取り込み済みです。
 <!-- SECTION:NOTES:END -->
 
 ## Comments
@@ -80,4 +80,8 @@ created: 2026-12-27T12:44:00Z
 Asked 2026-12-27T12:43:28Z
 
 > このタスクのアクションアイテムは何ですか?
+
+Answered 2026-12-28T06:01:38Z by @班長
+
+> docs/architecture/test-structure.md を現状に合わせて更新することです。コメント#1と最終サマリーで回答済みの内容を転記しました。0af2ad1 の取り込み後の状態（CIあり、テスト482件、ty check 0件）に更新済みです。実装ノートの「457件、CIなし、取り込み待ち」は取り込み前の記録です。
 <!-- SECTION:QUESTIONS:END -->
