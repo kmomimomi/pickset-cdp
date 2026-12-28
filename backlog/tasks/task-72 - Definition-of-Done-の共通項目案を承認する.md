@@ -4,10 +4,10 @@ title: Definition of Done の共通項目案を承認する
 status: Done
 assignee: []
 created_date: '2026-12-28T06:59:21Z'
-updated_date: '2026-12-28T07:14:02Z'
+updated_date: '2026-12-28T07:29:01Z'
 field_updated_at:
-  content: '2026-12-28T07:14:01.773Z'
   status: '2026-12-28T07:14:02.128Z'
+  content: '2026-12-28T07:29:01.307Z'
 labels: []
 dependencies: []
 documentation:
@@ -78,13 +78,27 @@ created: 2026-12-28T07:14:01Z
 発注者が「受入OKです！」と回答した。definition_of_done に7件を設定し、オープンなチケットに --dod で追加した。
 
 ---
+
+author: @工場長
+created: 2026-12-28T07:29:00Z
+
+---
+
+工場長の受入判定: 受入OK。
+共通項目案7件は、受け入れ条件確認、ゲート5種成功、決定記録、Final Summary記載、未回答質問なし、残課題のチケット化、工場長の受入OK、で過不足なしと判断する。
+（班長が発注文から転記した）
+
+---
 <!-- COMMENTS:END -->
 
 ## Final Summary
 
 <!-- SECTION:FINAL_SUMMARY:BEGIN -->
-発注者の受入OK（2026-12-28 の Q&A 回答）を受けて、共通項目7件を backlog/config.yml の definition_of_done に設定した。オープンなチケット22件にも追加した。
-確認: uv run pytest（482 passed）、ruff check、lint-imports、ty check、backlog doctor がすべて成功。
+発注者の受入OK（2026-12-28 の Q1 回答「受入OKです！」）と工場長の受入OKを受けた。修正指示はない。
+設定内容: backlog/config.yml の definition_of_done に次の7件を設定した。受け入れ条件の確認、ゲート5種の成功、決定の記録、Final Summary の記載、未回答の質問なし、残課題のチケット化、工場長の受入OK。
+適用範囲: 新しく起票するチケットと、設定時点のオープンなチケット22件（--dod で追加）。Done のチケットには追加していない。
+確認: 設定時に uv run pytest（482 passed）、ruff check、lint-imports、ty check、backlog doctor がすべて成功した。
+申し送り: ありません。
 <!-- SECTION:FINAL_SUMMARY:END -->
 
 ## Questions & answers
