@@ -1,7 +1,7 @@
 project_name: "pickset"
 backlog_data_version: "v2.0.2"
 default_status: "To Do"
-statuses: ["To Do", "In Progress", "対応待ち", "Done"]
+statuses: ["To Do", "In Progress", "受入待ち", "対応待ち", "Done"]
 labels: []
 date_format: "yyyy-mm-dd"
 max_column_width: 20
