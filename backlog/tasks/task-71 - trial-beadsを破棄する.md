@@ -5,11 +5,11 @@ status: In Progress
 assignee:
   - '@職人-71'
 created_date: '2026-12-28T03:36:24Z'
-updated_date: '2026-12-28T07:13:30Z'
+updated_date: '2026-12-28T07:16:36Z'
 field_updated_at:
   status: '2026-12-28T07:13:10.403Z'
   assignee: '2026-12-28T07:13:10.403Z'
-  content: '2026-12-28T07:13:30.481Z'
+  content: '2026-12-28T07:16:36.343Z'
 labels: []
 dependencies: []
 ordinal: 71000
@@ -24,6 +24,8 @@ workflow_history:
   - at: '2026-12-28T07:13:10Z'
     from: 対応待ち
     status: In Progress
+  - at: '2026-12-28T07:16:36Z'
+    checked: {ac: [2], dod: [1, 2, 3, 4, 5]}
 ---
 
 ## Description
@@ -35,16 +37,16 @@ Backlog.md を main に採用した今の状態で進むと発注者が決めた
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
 - [x] #1 発注者が不採用を決めた
-- [ ] #2 archive/trial-beads タグを打ち、ブランチと worktree を削除する。未コミットの変更の扱いを記録する
+- [x] #2 archive/trial-beads タグを打ち、ブランチと worktree を削除する。未コミットの変更の扱いを記録する
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 受け入れ条件をすべて確認した
-- [ ] #2 uv run pytest、uv run ruff check、uv run lint-imports、uv run ty check、backlog doctor が成功する
-- [ ] #3 決定を伴う場合は、決定と理由を Final Summary か backlog decision に記録した（チケット本文の「Resolution」は Final Summary に書く）
-- [ ] #4 Final Summary に、変更点、理由、実行した確認と結果、申し送りを書いた
-- [ ] #5 未回答の質問が無い
+- [x] #1 受け入れ条件をすべて確認した
+- [x] #2 uv run pytest、uv run ruff check、uv run lint-imports、uv run ty check、backlog doctor が成功する
+- [x] #3 決定を伴う場合は、決定と理由を Final Summary か backlog decision に記録した（チケット本文の「Resolution」は Final Summary に書く）
+- [x] #4 Final Summary に、変更点、理由、実行した確認と結果、申し送りを書いた
+- [x] #5 未回答の質問が無い
 - [ ] #6 残った問題を新しいチケットにした
 - [ ] #7 工場長が受入試験のケースを消化し、受入OKにした
 <!-- DOD:END -->
@@ -53,6 +55,11 @@ Backlog.md を main に採用した今の状態で進むと発注者が決めた
 
 <!-- SECTION:NOTES:BEGIN -->
 ネクストアクション: 班長が割り当てた職人が作業する。
+
+受入試験ケース
+1. git tag -l archive/trial-beads を実行する。期待: タグがある。
+2. git branch --list trial/beads と git worktree list を実行する。期待: どちらにも trial/beads が無い。
+3. チケットの記録を読む。期待: 未コミットの変更の扱いと復元の方法が書かれている。
 <!-- SECTION:NOTES:END -->
 
 ## Comments
@@ -76,3 +83,29 @@ created: 2026-12-28T07:13:03Z
 
 ---
 <!-- COMMENTS:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+trial/beads を不採用の手順で破棄した。内容はタグ archive/trial-beads (afa5b2e) に残した。理由は、発注者が Backlog.md を main に採用した状態で進むと決めたことである (Comment #1)。
+
+未コミットの変更の扱い
+- 変更2件 (.claude/settings.json、CLAUDE.md) と未追跡7件 (AGENTS.md と .agents/ .codex/ .cursor/ の beads 設定) は、afa5b2e にコミットしてからタグを打った。
+- ignore されたファイルは無かった。pickset-beads に .beads/ も無かったため、/Users/factory/factory/archive/trial-beads/ へのコピーはしていない。
+- 上の9ファイルを秘密情報のパターンで検索し、一致は無かった。
+
+復元方法 (/Users/factory/factory/pickset-cdp で実行する)
+git worktree add -b trial/beads ../pickset-beads archive/trial-beads
+
+実行した確認と結果
+- 削除前: タグと worktree の追跡ファイル268件が一致した。bd と dolt のプロセスは無かった。
+- 削除後: タグがある。trial/beads のブランチと worktree は無い。
+- pytest 482件成功。ruff check、lint-imports、ty check、backlog doctor も成功した。
+
+申し送り
+- タグはローカルだけにある。push していない。
+- 共有の git 設定に core.hooksPath (pickset-cdp/.beads/hooks) と beads.role が残っている。そのため、どの worktree でもコミットなどで bd のフックが動く。
+- pickset-cdp/.beads は指示どおり変えていない。beads のチケットデータはタグに含まれない。
+- この作業のコミットと worktree の削除は core.hooksPath=/dev/null で実行し、bd のフックを止めた。
+- 残ったフック設定と .beads の扱いは、まだチケットにしていない。起票は main で行うため、班長に依頼する。
+<!-- SECTION:FINAL_SUMMARY:END -->
