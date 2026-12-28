@@ -1,15 +1,15 @@
 ---
 id: TASK-71
 title: trial/beadsを破棄する
-status: In Progress
+status: 受入待ち
 assignee:
   - '@職人-71'
 created_date: '2026-12-28T03:36:24Z'
-updated_date: '2026-12-28T07:16:36Z'
+updated_date: '2026-12-28T07:22:35Z'
 field_updated_at:
-  status: '2026-12-28T07:13:10.403Z'
+  status: '2026-12-28T07:22:35.266Z'
   assignee: '2026-12-28T07:13:10.403Z'
-  content: '2026-12-28T07:16:36.343Z'
+  content: '2026-12-28T07:22:34.707Z'
 labels: []
 dependencies: []
 ordinal: 71000
@@ -26,6 +26,11 @@ workflow_history:
     status: In Progress
   - at: '2026-12-28T07:16:36Z'
     checked: {ac: [2], dod: [1, 2, 3, 4, 5]}
+  - at: '2026-12-28T07:22:34Z'
+    checked: {dod: [6]}
+  - at: '2026-12-28T07:22:35Z'
+    from: In Progress
+    status: 受入待ち
 ---
 
 ## Description
@@ -47,14 +52,14 @@ Backlog.md を main に採用した今の状態で進むと発注者が決めた
 - [x] #3 決定を伴う場合は、決定と理由を Final Summary か backlog decision に記録した（チケット本文の「Resolution」は Final Summary に書く）
 - [x] #4 Final Summary に、変更点、理由、実行した確認と結果、申し送りを書いた
 - [x] #5 未回答の質問が無い
-- [ ] #6 残った問題を新しいチケットにした
+- [x] #6 残った問題を新しいチケットにした
 - [ ] #7 工場長が受入試験のケースを消化し、受入OKにした
 <!-- DOD:END -->
 
 ## Implementation Notes
 
 <!-- SECTION:NOTES:BEGIN -->
-ネクストアクション: 班長が割り当てた職人が作業する。
+ネクストアクション: 工場長が受入試験のケースを消化する。
 
 受入試験ケース
 1. git tag -l archive/trial-beads を実行する。期待: タグがある。
