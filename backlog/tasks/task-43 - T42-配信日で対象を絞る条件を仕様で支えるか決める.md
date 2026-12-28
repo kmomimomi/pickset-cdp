@@ -1,14 +1,14 @@
 ---
 id: TASK-43
 title: T42 配信日で対象を絞る条件を仕様で支えるか決める
-status: 対応待ち
+status: To Do
 assignee: []
 created_date: '2026-12-26T18:16:39Z'
-updated_date: '2026-12-28T06:22:23Z'
+updated_date: '2026-12-28T07:13:25Z'
 field_updated_at:
+  status: '2026-12-28T07:13:12.026Z'
   labels: '2026-12-26T18:39:05.816Z'
-  content: '2026-12-28T06:22:23.854Z'
-  status: '2026-12-28T06:22:23.854Z'
+  content: '2026-12-28T07:13:25.898Z'
 labels:
   - wayfinder:grilling
 milestone: m-1
@@ -24,6 +24,9 @@ workflow_history:
   - at: '2026-12-28T06:22:23Z'
     from: To Do
     status: 対応待ち
+  - at: '2026-12-28T07:13:12Z'
+    from: 対応待ち
+    status: To Do
 ---
 
 ## Description
@@ -114,11 +117,46 @@ where:
 - [ ] #3 一致しない日に 0 件を返すことを仕様の文で保証するか決める
 - [ ] #4 直書きの日付を人が書き換える運用を T40 で扱うか決める
 - [ ] #5 T35 にガイドに書く形を申し送る（Orchestration なら T35 も閉じて Out of scope に書く）
-- [ ] #6 【下書き・発注者チェック待ち】仕様に入れる場合は segment-spec.md と sql-generation.md に反映し、golden ファイルを PENDING に入れる
+- [ ] #6 仕様に入れる場合は segment-spec.md と sql-generation.md に反映し、golden ファイルを PENDING に入れる
+- [ ] #7 接触頻度をならす方法を、オーサリングで行う場合とオーケストレーションで行う場合のそれぞれで整理し、比較を発注者に報告する
 <!-- AC:END -->
+
+## Definition of Done
+<!-- DOD:BEGIN -->
+- [ ] #1 受け入れ条件をすべて確認した
+- [ ] #2 uv run pytest、uv run ruff check、uv run lint-imports、uv run ty check、backlog doctor が成功する
+- [ ] #3 決定を伴う場合は、決定と理由を Final Summary か backlog decision に記録した（チケット本文の「Resolution」は Final Summary に書く）
+- [ ] #4 Final Summary に、変更点、理由、実行した確認と結果、申し送りを書いた
+- [ ] #5 未回答の質問が無い
+- [ ] #6 残った問題を新しいチケットにした
+- [ ] #7 工場長が受入試験のケースを消化し、受入OKにした
+<!-- DOD:END -->
 
 ## Implementation Notes
 
 <!-- SECTION:NOTES:BEGIN -->
-ネクストアクション: 発注者が受け入れ条件の下書き（【下書き・発注者チェック待ち】の項目）と、既存の項目をチェックして承認する。
+ネクストアクション: 依存するチケットの完了を待って班長が着手する。
 <!-- SECTION:NOTES:END -->
+
+## Comments
+
+<!-- COMMENTS:BEGIN -->
+created: 2026-12-28T06:44:54Z
+
+---
+
+そもそもこのユースケースにある「接触頻度をならす」というのを実現する時に、おーさりんぐであればどうあるべきか、オーケストレーションであればどうあるべきか、をそれぞれ考えると言う方向で検討してください。
+
+その比較が出来上がった状態で発注者に報告をしてください。
+
+---
+
+author: @班長
+created: 2026-12-28T07:13:00Z
+
+---
+
+発注者の指示を受けて比較の条件を追加し、下書きの印を外した。依存する TASK-42 の完了後に着手する。
+
+---
+<!-- COMMENTS:END -->

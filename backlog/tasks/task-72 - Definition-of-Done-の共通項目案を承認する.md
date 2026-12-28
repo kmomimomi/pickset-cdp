@@ -1,12 +1,13 @@
 ---
 id: TASK-72
 title: Definition of Done の共通項目案を承認する
-status: 対応待ち
+status: Done
 assignee: []
 created_date: '2026-12-28T06:59:21Z'
-updated_date: '2026-12-28T07:07:34Z'
+updated_date: '2026-12-28T07:14:02Z'
 field_updated_at:
-  content: '2026-12-28T07:07:34.951Z'
+  content: '2026-12-28T07:14:01.773Z'
+  status: '2026-12-28T07:14:02.128Z'
 labels: []
 dependencies: []
 documentation:
@@ -15,6 +16,11 @@ ordinal: 72000
 workflow_history:
   - at: '2026-12-28T06:59:22Z'
     status: 対応待ち
+  - at: '2026-12-28T07:14:01Z'
+    checked: {ac: [1]}
+  - at: '2026-12-28T07:14:02Z'
+    from: 対応待ち
+    status: Done
 ---
 
 ## Description
@@ -52,19 +58,33 @@ main へのマージ、push、CI の成功は含めない。マージの条件�
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 発注者が共通項目案を確認し、Comment で「受入OK」を宣言する。修正がある場合は修正指示を残す。受入OKの後に definition_of_done へ設定してクローズする
+- [x] #1 発注者が共通項目案を確認し、Comment で「受入OK」を宣言する。修正がある場合は修正指示を残す。受入OKの後に definition_of_done へ設定してクローズする
 <!-- AC:END -->
 
 ## Implementation Notes
 
 <!-- SECTION:NOTES:BEGIN -->
-ネクストアクション: 発注者（トモミ）が Q&A のレビュー依頼を確認する。よければ Comment に「受入OK」と書く。直す点があれば Comment に修正指示を書く。受入OKの後、班長が definition_of_done へ設定してクローズする。
+ネクストアクション: ありません。
 <!-- SECTION:NOTES:END -->
+
+## Comments
+
+<!-- COMMENTS:BEGIN -->
+author: @班長
+created: 2026-12-28T07:14:01Z
+
+---
+
+発注者が「受入OKです！」と回答した。definition_of_done に7件を設定し、オープンなチケットに --dod で追加した。
+
+---
+<!-- COMMENTS:END -->
 
 ## Final Summary
 
 <!-- SECTION:FINAL_SUMMARY:BEGIN -->
-レビュー依頼中。definition_of_done はまだ設定していない。
+発注者の受入OK（2026-12-28 の Q&A 回答）を受けて、共通項目7件を backlog/config.yml の definition_of_done に設定した。オープンなチケット22件にも追加した。
+確認: uv run pytest（482 passed）、ruff check、lint-imports、ty check、backlog doctor がすべて成功。
 <!-- SECTION:FINAL_SUMMARY:END -->
 
 ## Questions & answers
@@ -80,4 +100,8 @@ Asked 2026-12-28T07:07:34Z by @班長
 > (2) 文言: 意味が取りにくい項目や、直したい表現はありませんか。
 > 項目7は受入OKを出す人を工場長としています。このチケットは発注者が受入OKを宣言するので、この文言でよいかも確認してください。
 > よければ Comment に「受入OK」と書いてください。直す点があれば Comment に修正指示を書いてください。
+
+Answered 2026-12-28T07:09:31Z
+
+> 受入OKです！
 <!-- SECTION:QUESTIONS:END -->

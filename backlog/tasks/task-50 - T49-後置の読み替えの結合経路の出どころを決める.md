@@ -4,10 +4,10 @@ title: T49 後置の読み替えの結合経路の出どころを決める
 status: To Do
 assignee: []
 created_date: '2026-12-26T18:16:44Z'
-updated_date: '2026-12-26T18:42:18Z'
+updated_date: '2026-12-28T07:13:28Z'
 field_updated_at:
   labels: '2026-12-26T18:39:08.567Z'
-  content: '2026-12-26T18:42:18.615Z'
+  content: '2026-12-28T07:13:28.396Z'
 labels:
   - wayfinder:grilling
 milestone: m-2
@@ -79,3 +79,14 @@ left join user_contract_link using (contract_id)
 - [ ] #3 経路が複数あるとき（例: 契約の持ち主と支払者）、どれを使うか決める
 - [ ] #4 決定を Resolution に書く
 <!-- AC:END -->
+
+## Definition of Done
+<!-- DOD:BEGIN -->
+- [ ] #1 受け入れ条件をすべて確認した
+- [ ] #2 uv run pytest、uv run ruff check、uv run lint-imports、uv run ty check、backlog doctor が成功する
+- [ ] #3 決定を伴う場合は、決定と理由を Final Summary か backlog decision に記録した（チケット本文の「Resolution」は Final Summary に書く）
+- [ ] #4 Final Summary に、変更点、理由、実行した確認と結果、申し送りを書いた
+- [ ] #5 未回答の質問が無い
+- [ ] #6 残った問題を新しいチケットにした
+- [ ] #7 工場長が受入試験のケースを消化し、受入OKにした
+<!-- DOD:END -->

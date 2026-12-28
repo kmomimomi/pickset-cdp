@@ -1,14 +1,16 @@
 ---
 id: TASK-42
 title: T41 relative_date の基準日を CURRENT_DATE 以外にできるようにするか決める
-status: 対応待ち
-assignee: []
+status: In Progress
+assignee:
+  - '@職人-42'
 created_date: '2026-12-26T18:16:38Z'
-updated_date: '2026-12-28T06:22:23Z'
+updated_date: '2026-12-28T07:13:29Z'
 field_updated_at:
+  status: '2026-12-28T07:13:11.250Z'
+  assignee: '2026-12-28T07:13:11.250Z'
   labels: '2026-12-26T18:39:05.418Z'
-  content: '2026-12-28T06:22:23.166Z'
-  status: '2026-12-28T06:22:23.166Z'
+  content: '2026-12-28T07:13:29.110Z'
 labels:
   - wayfinder:grilling
 milestone: m-1
@@ -23,6 +25,9 @@ workflow_history:
   - at: '2026-12-28T06:22:23Z'
     from: To Do
     status: 対応待ち
+  - at: '2026-12-28T07:13:11Z'
+    from: 対応待ち
+    status: In Progress
 ---
 
 ## Description
@@ -88,10 +93,44 @@ workflow_history:
 - [ ] #7 決めた基準日を T34、T42、T43 に申し送る
 - [ ] #8 【下書き・発注者チェック待ち】基準日を変える場合は segment-spec.md、sql-generation.md、CONTEXT.md に反映し、golden ファイルを PENDING に入れる
 - [ ] #9 【下書き・発注者チェック待ち】基準日を変えない場合は、offset を実行日から数えると決めたことを TASK-34 に申し送る
+- [ ] #10 基準日を CURRENT_DATE 以外にする仕様が必要だと考えられる理由を整理し、発注者に報告する
 <!-- AC:END -->
+
+## Definition of Done
+<!-- DOD:BEGIN -->
+- [ ] #1 受け入れ条件をすべて確認した
+- [ ] #2 uv run pytest、uv run ruff check、uv run lint-imports、uv run ty check、backlog doctor が成功する
+- [ ] #3 決定を伴う場合は、決定と理由を Final Summary か backlog decision に記録した（チケット本文の「Resolution」は Final Summary に書く）
+- [ ] #4 Final Summary に、変更点、理由、実行した確認と結果、申し送りを書いた
+- [ ] #5 未回答の質問が無い
+- [ ] #6 残った問題を新しいチケットにした
+- [ ] #7 工場長が受入試験のケースを消化し、受入OKにした
+<!-- DOD:END -->
 
 ## Implementation Notes
 
 <!-- SECTION:NOTES:BEGIN -->
-ネクストアクション: 発注者が受け入れ条件の下書き（【下書き・発注者チェック待ち】の項目）と、既存の項目をチェックして承認する。
+ネクストアクション: 班長が割り当てた職人が作業する。
 <!-- SECTION:NOTES:END -->
+
+## Comments
+
+<!-- COMMENTS:BEGIN -->
+created: 2026-12-28T06:43:06Z
+
+---
+
+この仕様は要らないと思いました。
+いると考えられる理由を提示するところまでで、いったん発注者に報告をしてください。
+
+---
+
+author: @班長
+created: 2026-12-28T07:12:59Z
+
+---
+
+発注者の指示（この仕様は要らないと思う。必要と考えられる理由の提示まででいったん報告）を受け、条件を追加した。今回の作業は追加した条件だけ。他の条件は報告後の発注者の判断まで保留する。
+
+---
+<!-- COMMENTS:END -->
