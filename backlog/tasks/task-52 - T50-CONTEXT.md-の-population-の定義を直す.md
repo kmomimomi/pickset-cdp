@@ -1,13 +1,14 @@
 ---
 id: TASK-52
 title: T50 CONTEXT.md の population の定義を直す
-status: To Do
+status: 対応待ち
 assignee: []
 created_date: '2026-12-26T18:16:45Z'
-updated_date: '2026-12-26T18:42:19Z'
+updated_date: '2026-12-28T06:22:25Z'
 field_updated_at:
   labels: '2026-12-26T18:39:08.947Z'
-  content: '2026-12-26T18:42:19.027Z'
+  content: '2026-12-28T06:22:25.231Z'
+  status: '2026-12-28T06:22:25.230Z'
 labels:
   - wayfinder:task
 milestone: m-2
@@ -21,6 +22,9 @@ ordinal: 52000
 workflow_history:
   - at: '2026-12-26T18:16:46Z'
     status: To Do
+  - at: '2026-12-28T06:22:25Z'
+    from: To Do
+    status: 対応待ち
 ---
 
 ## Description
@@ -56,4 +60,11 @@ workflow_history:
 - [ ] #2 CONTEXT.md の population、population_key、delivery_key の項を直し、用語が増えるなら追記する
 - [ ] #3 docs/spec/ で CONTEXT.md と用語の使い方が食い違う箇所を一覧にして Resolution に書く（仕様本文は直さない）
 - [ ] #4 後置、内置を用語にするか決める
+- [ ] #5 【下書き・発注者チェック待ち】直した定義が TASK-47〜50 の決定と食い違わないことを、決定ごとの対応表で示す
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+ネクストアクション: 発注者が受け入れ条件の下書き（【下書き・発注者チェック待ち】の項目）と、既存の項目をチェックして承認する。
+<!-- SECTION:NOTES:END -->

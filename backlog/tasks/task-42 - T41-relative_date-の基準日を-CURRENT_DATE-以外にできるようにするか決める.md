@@ -1,13 +1,14 @@
 ---
 id: TASK-42
 title: T41 relative_date の基準日を CURRENT_DATE 以外にできるようにするか決める
-status: To Do
+status: 対応待ち
 assignee: []
 created_date: '2026-12-26T18:16:38Z'
-updated_date: '2026-12-26T18:42:15Z'
+updated_date: '2026-12-28T06:22:23Z'
 field_updated_at:
   labels: '2026-12-26T18:39:05.418Z'
-  content: '2026-12-26T18:42:15.554Z'
+  content: '2026-12-28T06:22:23.166Z'
+  status: '2026-12-28T06:22:23.166Z'
 labels:
   - wayfinder:grilling
 milestone: m-1
@@ -19,6 +20,9 @@ ordinal: 42000
 workflow_history:
   - at: '2026-12-26T18:16:39Z'
     status: To Do
+  - at: '2026-12-28T06:22:23Z'
+    from: To Do
+    status: 対応待ち
 ---
 
 ## Description
@@ -82,4 +86,12 @@ workflow_history:
 - [ ] #5 基準日をずらすと TIMESTAMP になる型の扱いを決め、T13 の前提が崩れないか確かめる
 - [ ] #6 エスケープハッチ内の CURRENT_DATE も基準日に追従させるか決める
 - [ ] #7 決めた基準日を T34、T42、T43 に申し送る
+- [ ] #8 【下書き・発注者チェック待ち】基準日を変える場合は segment-spec.md、sql-generation.md、CONTEXT.md に反映し、golden ファイルを PENDING に入れる
+- [ ] #9 【下書き・発注者チェック待ち】基準日を変えない場合は、offset を実行日から数えると決めたことを TASK-34 に申し送る
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+ネクストアクション: 発注者が受け入れ条件の下書き（【下書き・発注者チェック待ち】の項目）と、既存の項目をチェックして承認する。
+<!-- SECTION:NOTES:END -->

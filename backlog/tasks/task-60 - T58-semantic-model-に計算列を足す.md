@@ -1,13 +1,14 @@
 ---
 id: TASK-60
 title: T58 semantic model に計算列を足す
-status: To Do
+status: 対応待ち
 assignee: []
 created_date: '2026-12-26T18:16:51Z'
-updated_date: '2026-12-26T18:42:22Z'
+updated_date: '2026-12-28T06:22:25Z'
 field_updated_at:
   labels: '2026-12-26T18:39:12.119Z'
-  content: '2026-12-26T18:42:22.061Z'
+  content: '2026-12-28T06:22:25.911Z'
+  status: '2026-12-28T06:22:25.911Z'
 labels:
   - wayfinder:grilling
 milestone: m-1
@@ -20,6 +21,9 @@ ordinal: 60000
 workflow_history:
   - at: '2026-12-26T18:16:51Z'
     status: To Do
+  - at: '2026-12-28T06:22:25Z'
+    from: To Do
+    status: 対応待ち
 ---
 
 ## Description
@@ -175,4 +179,11 @@ T28 のセッションで、ユーザーが決めた。T28 の Resolution の「
 - [ ] #6 行レベルの計算列の式で、Fields の「単純な列参照のみ」をどこまで緩めるか決める（JSON の値の取り出し、末尾の取り出しを含む）
 - [ ] #7 集約する元の行が無いときに何を返すか決める（メトリックの default_value と揃えるか）
 - [ ] #8 仕様に入れるか決める（入れるなら docs/spec/、test-cases.md、golden ファイルまで作る）
+- [ ] #9 【下書き・発注者チェック待ち】仕様に入れる場合は、用語を CONTEXT.md に足し、authoring.md「メトリックと述語が別々の子を要る問い」を書き直す（書き直しを別チケットにするなら起票する）
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+ネクストアクション: 発注者が受け入れ条件の下書き（【下書き・発注者チェック待ち】の項目）と、既存の項目をチェックして承認する。
+<!-- SECTION:NOTES:END -->

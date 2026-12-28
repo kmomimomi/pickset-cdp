@@ -1,13 +1,14 @@
 ---
 id: TASK-44
 title: T43 月単位の relative_date を足すか決める
-status: To Do
+status: 対応待ち
 assignee: []
 created_date: '2026-12-26T18:16:40Z'
-updated_date: '2026-12-26T18:42:16Z'
+updated_date: '2026-12-28T06:22:24Z'
 field_updated_at:
   labels: '2026-12-26T18:39:06.207Z'
-  content: '2026-12-26T18:42:16.323Z'
+  content: '2026-12-28T06:22:24.540Z'
+  status: '2026-12-28T06:22:24.540Z'
 labels:
   - wayfinder:grilling
 milestone: m-1
@@ -20,6 +21,9 @@ ordinal: 44000
 workflow_history:
   - at: '2026-12-26T18:16:40Z'
     status: To Do
+  - at: '2026-12-28T06:22:24Z'
+    from: To Do
+    status: 対応待ち
 ---
 
 ## Description
@@ -80,4 +84,13 @@ T41 を待つのは、「当月」が基準日で変わるためである。月�
 - [ ] #4 月の境界の補正を仕様で扱うか、モデル側に任せるか決める
 - [ ] #5 T13 の描画規則と型の扱いを月にも広げられるか決める
 - [ ] #6 「N か月目」をこのチケットの範囲に含めるか決める
+- [ ] #7 【下書き・発注者チェック待ち】入れる場合は segment-spec.md と sql-generation.md に反映し、test-cases.md の行と golden ファイルを PENDING に入れる
+- [ ] #8 【下書き・発注者チェック待ち】入れる場合は月末の日付の計算結果を DuckDB で実測して記録する
+- [ ] #9 【下書き・発注者チェック待ち】「N か月目」を範囲に含めない場合は、マップの Not yet specified に書く
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+ネクストアクション: 発注者が受け入れ条件の下書き（【下書き・発注者チェック待ち】の項目）と、既存の項目をチェックして承認する。
+<!-- SECTION:NOTES:END -->
