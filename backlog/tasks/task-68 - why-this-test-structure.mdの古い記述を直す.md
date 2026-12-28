@@ -5,11 +5,11 @@ status: 受入待ち
 assignee:
   - '@職人-68'
 created_date: '2026-12-28T03:36:22Z'
-updated_date: '2026-12-28T07:22:26Z'
+updated_date: '2026-12-28T07:22:47Z'
 field_updated_at:
   status: '2026-12-28T07:22:26.863Z'
   assignee: '2026-12-28T07:13:08.723Z'
-  content: '2026-12-28T07:22:26.316Z'
+  content: '2026-12-28T07:22:47.254Z'
 labels: []
 dependencies: []
 modified_files:
@@ -76,8 +76,6 @@ workflow_history:
 1. .github/workflows と why-this-test-structure.md の CI の記述を比べる。期待: 一致する。
 2. tests/ の構成と件数を記述と比べる。期待: 一致し、test-structure.md と矛盾しない。
 3. Final Summary を読む。期待: 直した箇所と根拠の一覧と、「現状と一致している」の説明がある。
-
-Modified files: docs/architecture/why-this-test-structure.md
 <!-- SECTION:NOTES:END -->
 
 ## Comments
