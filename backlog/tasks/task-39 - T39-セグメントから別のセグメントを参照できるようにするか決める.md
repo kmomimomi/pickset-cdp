@@ -1,16 +1,16 @@
 ---
 id: TASK-39
 title: T39 セグメントから別のセグメントを参照できるようにするか決める
-status: In Progress
+status: 対応待ち
 assignee:
   - '@職人-39'
 created_date: '2026-12-26T18:16:36Z'
-updated_date: '2026-12-28T07:19:07Z'
+updated_date: '2026-12-28T07:22:15Z'
 field_updated_at:
-  status: '2026-12-28T07:13:07.019Z'
+  status: '2026-12-28T07:22:15.235Z'
   assignee: '2026-12-28T07:13:07.019Z'
   labels: '2026-12-26T18:39:04.655Z'
-  content: '2026-12-28T07:19:07.910Z'
+  content: '2026-12-28T07:22:14.636Z'
 labels:
   - wayfinder:grilling
 milestone: m-1
@@ -36,6 +36,9 @@ workflow_history:
     status: In Progress
   - at: '2026-12-28T07:18:56Z'
     checked: {ac: [3]}
+  - at: '2026-12-28T07:22:15Z'
+    from: In Progress
+    status: 対応待ち
 ---
 
 ## Description
@@ -127,7 +130,7 @@ workflow_history:
 ## Implementation Notes
 
 <!-- SECTION:NOTES:BEGIN -->
-ネクストアクション: 班長が割り当てた職人が作業する。
+ネクストアクション: 発注者が Qネクストアクション: 班長が割り当てた職人が作業する。A の Q1〜Q3 に回答する。
 
 受入試験ケース
 1. Final Summary を読む。期待: 受け入れ条件 #1〜#6 のそれぞれに、決定案、選ばなかった案、理由がある。
