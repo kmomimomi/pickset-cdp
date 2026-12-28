@@ -33,3 +33,7 @@ This map covers the project's parts, files, connections, and flows. It can be in
 - Skip it for local edits in known files or unrelated work.
 - Change `groma/` only with the `groma` CLI (see `groma agent-instructions`).
 <!-- groma:end -->
+
+## 版管理
+
+ブランチ、マージ、push の前に `docs/development/version-control.md` を読んでください。
