@@ -5,11 +5,11 @@ status: 受入待ち
 assignee:
   - '@職人-70'
 created_date: '2026-12-28T03:36:23Z'
-updated_date: '2026-12-28T07:22:31Z'
+updated_date: '2026-12-28T07:22:50Z'
 field_updated_at:
   status: '2026-12-28T07:22:31.031Z'
   assignee: '2026-12-28T07:13:09.530Z'
-  content: '2026-12-28T07:22:30.493Z'
+  content: '2026-12-28T07:22:50.384Z'
 labels: []
 dependencies: []
 modified_files:
@@ -75,8 +75,6 @@ trial/backlog-md の worktree に未コミットで残っている。対象は .
 3. Done 以外のステータスに変える。期待: counted.tsv は変わらない。
 4. 使い捨てのコピーで counted を10件にする。期待: notices.md に「ルール棚卸し 第1回」が1回だけ書かれる。
 5. マージ後に main で Done にする。期待: その番号が数えられる。
-
-Modified files: .claude/settings.json, backlog/config.yml, backlog/hooks/count-done.py, backlog/rule-review/counted.tsv, groma/systems/pickset/containers/pickset-count-done/container.md, groma/systems/pickset/containers/pickset-count-done/components/count-done.md
 <!-- SECTION:NOTES:END -->
 
 ## Comments
