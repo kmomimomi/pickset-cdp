@@ -1,16 +1,16 @@
 ---
 id: TASK-42
 title: T41 relative_date の基準日を CURRENT_DATE 以外にできるようにするか決める
-status: In Progress
+status: 対応待ち
 assignee:
   - '@職人-42'
 created_date: '2026-12-26T18:16:38Z'
-updated_date: '2026-12-28T07:16:34Z'
+updated_date: '2026-12-28T07:22:18Z'
 field_updated_at:
-  status: '2026-12-28T07:13:11.250Z'
+  status: '2026-12-28T07:22:18.834Z'
   assignee: '2026-12-28T07:13:11.250Z'
   labels: '2026-12-26T18:39:05.418Z'
-  content: '2026-12-28T07:16:34.207Z'
+  content: '2026-12-28T07:22:18.272Z'
 labels:
   - wayfinder:grilling
 milestone: m-1
@@ -30,6 +30,9 @@ workflow_history:
     status: In Progress
   - at: '2026-12-28T07:16:33Z'
     checked: {ac: [10]}
+  - at: '2026-12-28T07:22:18Z'
+    from: In Progress
+    status: 対応待ち
 ---
 
 ## Description
@@ -122,7 +125,7 @@ workflow_history:
 ## Implementation Notes
 
 <!-- SECTION:NOTES:BEGIN -->
-ネクストアクション: 班長が割り当てた職人が作業する。
+ネクストアクション: 発注者が Final Summary の報告を読み、Qネクストアクション: 班長が割り当てた職人が作業する。A の Q1 に回答する。
 
 受入試験ケース
 1. 報告を読む。期待: 基準日を変える必要があると考えられる理由が、具体例と一緒に書かれている。
