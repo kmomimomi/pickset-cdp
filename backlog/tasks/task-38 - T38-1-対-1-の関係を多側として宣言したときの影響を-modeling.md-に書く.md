@@ -4,10 +4,10 @@ title: T38 1 対 1 の関係を多側として宣言したときの影響を mod
 status: To Do
 assignee: []
 created_date: '2026-12-26T18:16:35Z'
-updated_date: '2026-12-26T18:42:14Z'
+updated_date: '2026-12-28T07:13:25Z'
 field_updated_at:
   labels: '2026-12-26T18:39:04.241Z'
-  content: '2026-12-26T18:42:14.414Z'
+  content: '2026-12-28T07:13:25.176Z'
 labels:
   - wayfinder:task`（AFK）
 milestone: m-1
@@ -76,3 +76,14 @@ pickset では、`cardinality` が到達の向きを決める。population に 1
 - [ ] #3 one_to_one を両方向とも一側へのホップとする規則を仕様に書くべきかを Resolution に書く
 - [ ] #4 compile と DuckDB で結果を確かめ直す
 <!-- AC:END -->
+
+## Definition of Done
+<!-- DOD:BEGIN -->
+- [ ] #1 受け入れ条件をすべて確認した
+- [ ] #2 uv run pytest、uv run ruff check、uv run lint-imports、uv run ty check、backlog doctor が成功する
+- [ ] #3 決定を伴う場合は、決定と理由を Final Summary か backlog decision に記録した（チケット本文の「Resolution」は Final Summary に書く）
+- [ ] #4 Final Summary に、変更点、理由、実行した確認と結果、申し送りを書いた
+- [ ] #5 未回答の質問が無い
+- [ ] #6 残った問題を新しいチケットにした
+- [ ] #7 工場長が受入試験のケースを消化し、受入OKにした
+<!-- DOD:END -->

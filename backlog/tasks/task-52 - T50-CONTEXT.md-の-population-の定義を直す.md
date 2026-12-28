@@ -4,11 +4,11 @@ title: T50 CONTEXT.md の population の定義を直す
 status: 対応待ち
 assignee: []
 created_date: '2026-12-26T18:16:45Z'
-updated_date: '2026-12-28T06:22:25Z'
+updated_date: '2026-12-28T07:13:30Z'
 field_updated_at:
-  labels: '2026-12-26T18:39:08.947Z'
-  content: '2026-12-28T06:22:25.231Z'
   status: '2026-12-28T06:22:25.230Z'
+  labels: '2026-12-26T18:39:08.947Z'
+  content: '2026-12-28T07:13:30.828Z'
 labels:
   - wayfinder:task
 milestone: m-2
@@ -52,6 +52,13 @@ workflow_history:
 
 ---
 元ファイル: `docs/wayfinder/tickets/T50-context-population-term.md`
+
+### ケースの説明
+
+例は、人（user_id）と契約（contract_id）があり、1人が複数の契約を持つ業種である。
+ケース B は「決済アプリを使った人のうち、2020年以降に開始した契約を持つ人を抽出し、その契約に配信する」場面である。
+ケース A と C は、同じ例で判定の単位と配信先の単位が人と契約のどちらになるかを変えた場面である。
+A と C がそれぞれどの組み合わせかは、リポジトリに記録が無い（docs/wayfinder/map-population-and-delivery-unit.md）。
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
@@ -63,8 +70,42 @@ workflow_history:
 - [ ] #5 【下書き・発注者チェック待ち】直した定義が TASK-47〜50 の決定と食い違わないことを、決定ごとの対応表で示す
 <!-- AC:END -->
 
+## Definition of Done
+<!-- DOD:BEGIN -->
+- [ ] #1 受け入れ条件をすべて確認した
+- [ ] #2 uv run pytest、uv run ruff check、uv run lint-imports、uv run ty check、backlog doctor が成功する
+- [ ] #3 決定を伴う場合は、決定と理由を Final Summary か backlog decision に記録した（チケット本文の「Resolution」は Final Summary に書く）
+- [ ] #4 Final Summary に、変更点、理由、実行した確認と結果、申し送りを書いた
+- [ ] #5 未回答の質問が無い
+- [ ] #6 残った問題を新しいチケットにした
+- [ ] #7 工場長が受入試験のケースを消化し、受入OKにした
+<!-- DOD:END -->
+
 ## Implementation Notes
 
 <!-- SECTION:NOTES:BEGIN -->
-ネクストアクション: 発注者が受け入れ条件の下書き（【下書き・発注者チェック待ち】の項目）と、既存の項目をチェックして承認する。
+ネクストアクション: 発注者が、直した概要と受け入れ条件の下書きを確認して承認する。
 <!-- SECTION:NOTES:END -->
+
+## Comments
+
+<!-- COMMENTS:BEGIN -->
+created: 2026-12-28T06:48:24Z
+
+---
+
+> ケース C では 2 つが一致せず、ケース A・B では一致する。delivery_key は予約済みで、population_key とは別と書かれている。
+
+ケースABCの定義がこのチケットにないから、何の話かわかりませんでした。
+
+---
+
+author: @班長
+created: 2026-12-28T07:13:04Z
+
+---
+
+ご指摘を受けて、概要にケースの説明を足した。ケース A と C の具体的な組み合わせは記録が無いため、TASK-47 の議論で定義し直す。このチケットは TASK-49 と TASK-50 の完了後にしか着手できない。
+
+---
+<!-- COMMENTS:END -->

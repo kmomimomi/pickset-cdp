@@ -4,10 +4,10 @@ title: T35 配信日で対象を絞る例を authoring.md に足す
 status: To Do
 assignee: []
 created_date: '2026-12-26T18:16:33Z'
-updated_date: '2026-12-26T18:42:13Z'
+updated_date: '2026-12-28T07:13:24Z'
 field_updated_at:
   labels: '2026-12-26T18:39:03.075Z'
-  content: '2026-12-26T18:42:13.299Z'
+  content: '2026-12-28T07:13:24.377Z'
 labels:
   - wayfinder:task`（AFK）
 milestone: m-1
@@ -57,3 +57,14 @@ T42 の背景を参照。例は T42 と同じ形（24〜28 日、末尾 1 桁を
 - [ ] #2 一致しない日は 0 件になることを書く
 - [ ] #3 CURRENT_DATE を日付リテラルに置き換えて、compile と DuckDB で結果を確かめる
 <!-- AC:END -->
+
+## Definition of Done
+<!-- DOD:BEGIN -->
+- [ ] #1 受け入れ条件をすべて確認した
+- [ ] #2 uv run pytest、uv run ruff check、uv run lint-imports、uv run ty check、backlog doctor が成功する
+- [ ] #3 決定を伴う場合は、決定と理由を Final Summary か backlog decision に記録した（チケット本文の「Resolution」は Final Summary に書く）
+- [ ] #4 Final Summary に、変更点、理由、実行した確認と結果、申し送りを書いた
+- [ ] #5 未回答の質問が無い
+- [ ] #6 残った問題を新しいチケットにした
+- [ ] #7 工場長が受入試験のケースを消化し、受入OKにした
+<!-- DOD:END -->

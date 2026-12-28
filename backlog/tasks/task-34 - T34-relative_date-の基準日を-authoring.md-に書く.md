@@ -4,10 +4,10 @@ title: T34 relative_date の基準日を authoring.md に書く
 status: To Do
 assignee: []
 created_date: '2026-12-26T18:16:33Z'
-updated_date: '2026-12-26T18:42:12Z'
+updated_date: '2026-12-28T07:13:24Z'
 field_updated_at:
   labels: '2026-12-26T18:39:02.697Z'
-  content: '2026-12-26T18:42:12.922Z'
+  content: '2026-12-28T07:13:24.031Z'
 labels:
   - wayfinder:task`（AFK）
 milestone: m-1
@@ -58,3 +58,14 @@ pickset の `relative_date` は `CURRENT_DATE` だけを基準にする（`segme
 - [ ] #2 authoring-tutorial.md の「90 日」の手順にも同じ説明が要るか確かめる
 - [ ] #3 compile と DuckDB で結果を確かめる（T31 が閉じていればテストに足す）
 <!-- AC:END -->
+
+## Definition of Done
+<!-- DOD:BEGIN -->
+- [ ] #1 受け入れ条件をすべて確認した
+- [ ] #2 uv run pytest、uv run ruff check、uv run lint-imports、uv run ty check、backlog doctor が成功する
+- [ ] #3 決定を伴う場合は、決定と理由を Final Summary か backlog decision に記録した（チケット本文の「Resolution」は Final Summary に書く）
+- [ ] #4 Final Summary に、変更点、理由、実行した確認と結果、申し送りを書いた
+- [ ] #5 未回答の質問が無い
+- [ ] #6 残った問題を新しいチケットにした
+- [ ] #7 工場長が受入試験のケースを消化し、受入OKにした
+<!-- DOD:END -->

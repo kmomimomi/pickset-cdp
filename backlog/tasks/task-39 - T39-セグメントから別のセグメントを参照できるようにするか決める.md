@@ -1,14 +1,16 @@
 ---
 id: TASK-39
 title: T39 セグメントから別のセグメントを参照できるようにするか決める
-status: 対応待ち
-assignee: []
+status: In Progress
+assignee:
+  - '@職人-39'
 created_date: '2026-12-26T18:16:36Z'
-updated_date: '2026-12-28T06:22:21Z'
+updated_date: '2026-12-28T07:13:28Z'
 field_updated_at:
+  status: '2026-12-28T07:13:07.019Z'
+  assignee: '2026-12-28T07:13:07.019Z'
   labels: '2026-12-26T18:39:04.655Z'
-  content: '2026-12-28T06:22:21.740Z'
-  status: '2026-12-28T06:22:21.740Z'
+  content: '2026-12-28T07:13:28.756Z'
 labels:
   - wayfinder:grilling
 milestone: m-1
@@ -25,6 +27,13 @@ workflow_history:
   - at: '2026-12-28T06:22:21Z'
     from: To Do
     status: 対応待ち
+  - at: '2026-12-28T06:38:46Z'
+    checked: {ac: [8]}
+  - at: '2026-12-28T06:38:46Z'
+    unchecked: {ac: [8]}
+  - at: '2026-12-28T07:13:07Z'
+    from: 対応待ち
+    status: In Progress
 ---
 
 ## Description
@@ -87,13 +96,52 @@ workflow_history:
 - [ ] #5 生成 SQL の形を決める（参照ノードが独自の CTE を持つ / 定義を展開してから今の規則で描く）
 - [ ] #6 部品と完成形を区別するか、部品だけのファイルを出力から外す方法を決める
 - [ ] #7 入れる場合は仕様、CONTEXT.md、test-cases.md、golden ファイルを足す
-- [ ] #8 【下書き・発注者チェック待ち】決定と、選ばなかった案の理由をチケットに記録する
-- [ ] #9 【下書き・発注者チェック待ち】入れる場合は golden ファイルを tests/test_golden.py の PENDING に入れる
-- [ ] #10 【下書き・発注者チェック待ち】入れる場合で TASK-32 が Done なら、部品参照で除外を書く形をガイドに足すチケットを起票する
+- [ ] #8 決定と、選ばなかった案の理由をチケットに記録する
+- [ ] #9 入れる場合は golden ファイルを tests/test_golden.py の PENDING に入れる
+- [ ] #10 入れる場合で TASK-32 が Done なら、部品参照で除外を書く形をガイドに足すチケットを起票する
 <!-- AC:END -->
+
+## Definition of Done
+<!-- DOD:BEGIN -->
+- [ ] #1 受け入れ条件をすべて確認した
+- [ ] #2 uv run pytest、uv run ruff check、uv run lint-imports、uv run ty check、backlog doctor が成功する
+- [ ] #3 決定を伴う場合は、決定と理由を Final Summary か backlog decision に記録した（チケット本文の「Resolution」は Final Summary に書く）
+- [ ] #4 Final Summary に、変更点、理由、実行した確認と結果、申し送りを書いた
+- [ ] #5 未回答の質問が無い
+- [ ] #6 残った問題を新しいチケットにした
+- [ ] #7 工場長が受入試験のケースを消化し、受入OKにした
+<!-- DOD:END -->
 
 ## Implementation Notes
 
 <!-- SECTION:NOTES:BEGIN -->
-ネクストアクション: 発注者が受け入れ条件の下書き（【下書き・発注者チェック待ち】の項目）と、既存の項目をチェックして承認する。
+ネクストアクション: 班長が割り当てた職人が作業する。
 <!-- SECTION:NOTES:END -->
+
+## Comments
+
+<!-- COMMENTS:BEGIN -->
+created: 2026-12-28T06:39:39Z
+
+---
+
+他のセグメントを参照する、という仕様はいずれ取り入れたいと強く思っていました。ただ、モチベーションにある「配信除外」や「オプトアウト」は、オーケストレーション側でやる作業として捉えてもいいかなと言う気もしています。（もちろん、オーサリング側でやれてもいいと思うのですが。）
+
+・元と先のpが違う時には、参照を許さないでください。
+・循環参照を許さないでください。DAGにして。
+
+他のDoneの定義には違和感ありません。
+
+アウトプットでは、「決定と、選ばなかった案の理由」について、議論の様子を見ていない発注者向けの説明資料として、できるだけ具体的に書くことを推奨します。
+
+---
+
+author: @班長
+created: 2026-12-28T07:12:57Z
+
+---
+
+発注者が 2026-12-28 の Comment で受け入れ条件を承認した。指定は2点。population が違う参照は許さない。循環参照は許さず DAG にする。決定と選ばなかった案の理由は、議論を見ていない発注者が読んで分かる説明資料として具体的に書く。
+
+---
+<!-- COMMENTS:END -->

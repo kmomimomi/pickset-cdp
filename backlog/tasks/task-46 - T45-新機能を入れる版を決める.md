@@ -4,10 +4,10 @@ title: T45 新機能を入れる版を決める
 status: To Do
 assignee: []
 created_date: '2026-12-26T18:16:41Z'
-updated_date: '2026-12-26T18:42:17Z'
+updated_date: '2026-12-28T07:13:26Z'
 field_updated_at:
   labels: '2026-12-26T18:39:07.000Z'
-  content: '2026-12-26T18:42:17.089Z'
+  content: '2026-12-28T07:13:26.980Z'
 labels:
   - wayfinder:grilling
 milestone: m-1
@@ -67,3 +67,14 @@ T39〜T43 で仕様に入れると決めた機能を、`0.0.1` に足すか、�
 - [ ] #3 仕様にあって実装に無い機能を仕様書でどう示すか決める
 - [ ] #4 決めた版を仕様書と golden ファイルに反映する
 <!-- AC:END -->
+
+## Definition of Done
+<!-- DOD:BEGIN -->
+- [ ] #1 受け入れ条件をすべて確認した
+- [ ] #2 uv run pytest、uv run ruff check、uv run lint-imports、uv run ty check、backlog doctor が成功する
+- [ ] #3 決定を伴う場合は、決定と理由を Final Summary か backlog decision に記録した（チケット本文の「Resolution」は Final Summary に書く）
+- [ ] #4 Final Summary に、変更点、理由、実行した確認と結果、申し送りを書いた
+- [ ] #5 未回答の質問が無い
+- [ ] #6 残った問題を新しいチケットにした
+- [ ] #7 工場長が受入試験のケースを消化し、受入OKにした
+<!-- DOD:END -->
